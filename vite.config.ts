@@ -3,16 +3,18 @@ import {defineConfig} from 'vite';
 
 import { pages, siteOrigin, structuredData } from './src/content/seo';
 const escape = (s:string) => s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+let base = '/';
 export default defineConfig({
   plugins: [react(),{
     name:'fornak-page-metadata', enforce:'post',
+    configResolved(config){ base = config.base; },
     generateBundle(_,bundle){
       const html=bundle['index.html'];
       if(!html || html.type!=='asset')return;
       const template=String(html.source);
       for(const [path,meta] of Object.entries(pages)){
         const url=siteOrigin+path;
-        const preload = path === '/' ? '<link rel="preload" as="image" href="/assets/images/arsip-perjumpaan.webp" fetchpriority="high">' : '';
+        const preload = path === '/' ? '<link rel="preload" as="image" href="'+base+'assets/images/arsip-komunitas.jpg" fetchpriority="high">' : '';
         const source=template.replace('<head>', '<head>'+preload).replace(/<title>.*?<\/title>/,'<title>'+escape(meta.title)+'</title>')
           .replace(/(<meta\s+name="description"\s+content=")[^"]*/, '$1'+escape(meta.description))
           .replace(/(<meta\s+property="og:title"\s+content=")[^"]*/, '$1'+escape(meta.title))

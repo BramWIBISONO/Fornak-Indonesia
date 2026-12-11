@@ -7,7 +7,6 @@ export function MissionExplorer() {
   const id = useId();
   return (
     <section className="fn-vision" aria-labelledby={id + '-title'} data-reveal>
-      <img className="fn-vision__wm" src={sitePath('/assets/images/fornak-logo-mark.webp')} alt="" aria-hidden="true" width="600" height="600" loading="lazy" />
       <div className="fn-wrap">
         <header className="fn-vision__head">
           <p className="fn-label">{tr("Visi & misi")}</p>
@@ -20,7 +19,7 @@ export function MissionExplorer() {
         <ol className="fn-vision__missions">
           {organization.missions.map((m) => (
             <li key={m.number}>
-              <span className="fn-vision__num" aria-hidden="true">{m.number}</span>
+              <img src={sitePath(`/assets/images/misi-${m.title.toLowerCase()}-880.webp`)} width="880" height="727" loading="lazy" alt="" />
               <h3>{tr(m.title)}</h3>
               <p>{tr(m.title + ' ' + m.text + '.')}</p>
             </li>

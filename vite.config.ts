@@ -14,7 +14,7 @@ export default defineConfig({
       const template=String(html.source);
       for(const [path,meta] of Object.entries(pages)){
         const url=siteOrigin+path;
-        const preload = path === '/' ? '<link rel="preload" as="image" href="'+base+'assets/images/arsip-komunitas.jpg" fetchpriority="high">' : '';
+        const preload = path === '/' ? '<link rel="preload" as="image" href="'+base+'assets/images/hero-bendera-1260.webp" fetchpriority="high">' : '';
         const source=template.replace('<head>', '<head>'+preload).replace(/<title>.*?<\/title>/,'<title>'+escape(meta.title)+'</title>')
           .replace(/(<meta\s+name="description"\s+content=")[^"]*/, '$1'+escape(meta.description))
           .replace(/(<meta\s+property="og:title"\s+content=")[^"]*/, '$1'+escape(meta.title))

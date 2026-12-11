@@ -1,0 +1,80 @@
+/* FORNAK, arah visual "Merah Putih". Dimuat paling akhir (lihat main.tsx).
+   Aturan foto: hitam-putih atau duotone merah; hanya bendera yang berwarna.
+   Teks tidak pernah diletakkan di atas bendera. */
+@font-face{font-family:'Plus Jakarta Sans';src:url('@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');font-style:normal;font-weight:200 800;font-display:swap}
+@font-face{font-family:'Plus Jakarta Sans';src:url('@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-italic.woff2') format('woff2');font-style:italic;font-weight:200 800;font-display:swap}
+:root{
+  --fn-paper:#fff;--fn-paper-2:#fbf4f4;--fn-ink:#1d1215;--fn-ink-2:#57444a;--fn-muted:#75616a;--fn-rule:#eadfe0;
+  --fn-gold:#fff;--fn-gold-soft:#fff;--fn-red-lit:#fff;
+  --paper:#fff;--ivory:#fbf4f4;--cream:#f7eaea;--ink:#1d1215;--rule:#eadfe0;
+  --font-display:'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif;--font-serif:var(--font-display);--font-body:var(--font-display);
+  --fn-grad-red:linear-gradient(140deg,#c4142e 0%,#9a0d25 50%,#5e0818 100%);
+  --fn-grad-wine:linear-gradient(160deg,#8d0c22 0%,#4c0612 100%);
+}
+body::after{display:none}
+h1,h2,h3,.fn-footer__motto{font-weight:750!important;letter-spacing:-.035em!important;text-wrap:balance}
+h1 em,h2 em,.fn-footer__motto em{font-style:normal!important;font-weight:inherit!important;color:inherit!important;letter-spacing:inherit!important}
+.fn-label::before{display:none}
+.fn-home .fn-label,.fn-library .fn-label,.fn-vision .fn-label,.fn-join .fn-label{display:none}
+.fn-hero .fn-label,.fn-journal article .fn-label,.fn-library__info .fn-label{display:block;text-transform:none;letter-spacing:0;font-size:1rem;margin-bottom:14px}
+.fn-article,.article-body{font-family:'Source Serif 4',Georgia,serif}
+.fn-header{background:#fff;backdrop-filter:none;border-top:0}
+
+/* Hero */
+.fn-hero{background:linear-gradient(120deg,#bf132c 0%,#980d24 45%,#6d091a 100%);padding:0}
+.fn-hero__grid{position:relative;z-index:2;display:flex;align-items:center;min-height:clamp(560px,calc(100dvh - 76px),880px)}
+.fn-hero__copy{width:min(40%,600px)}
+.fn-hero h1{font-size:clamp(2.6rem,5.1vw,5.2rem);line-height:1.02}
+.fn-hero h1 em{display:inline}
+.fn-w{padding-bottom:.18em;margin-bottom:-.18em}
+.mp-stage{position:absolute;z-index:1;right:0;top:0;height:100%;aspect-ratio:1920/1284;-webkit-mask-image:linear-gradient(90deg,transparent 2%,#000 34%);mask-image:linear-gradient(90deg,transparent 2%,#000 34%)}
+.mp-stage::after{content:'';position:absolute;inset:60% 0 0;background:linear-gradient(transparent,#6d091a)}
+.mp-stage__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mp-stage__flag{position:absolute;left:32.29%;top:0;width:65.63%;height:auto;transform-origin:1.8% 40%;animation:mp-flag 7s ease-in-out infinite}
+@keyframes mp-flag{0%,100%{transform:none}50%{transform:skewY(.7deg) scaleX(.992)}}
+
+/* Visi dan misi: segitiga tumpal */
+.fn-vision__quote p{font-weight:700;font-size:clamp(1.9rem,4.1vw,3.7rem);line-height:1.12;max-width:21em;letter-spacing:-.03em}
+.fn-vision__head h2{color:#fff;opacity:.8;font-size:1.15rem;letter-spacing:0!important}
+.fn-vision__quote footer{display:none}
+.fn-vision__missions{display:block;border:0}
+.fn-vision__missions li,.fn-vision__missions li+li{display:grid;grid-template-columns:5fr 6fr;column-gap:40px;align-content:center;padding:0;border:0}
+.fn-vision__missions li+li{margin-top:calc(-21vw + 10px)}
+.fn-vision__missions img{grid-column:2;grid-row:1/3;width:min(100%,680px);height:auto;justify-self:end}
+.fn-vision__missions h3{align-self:end;font-size:clamp(2.2rem,5vw,4.6rem);line-height:1.05;margin:0 0 10px}
+.fn-vision__missions p{align-self:start;font-size:1.15rem;color:#fff;max-width:26ch}
+@media(min-width:1320px){.fn-vision__missions li+li{margin-top:-271px}}
+
+/* 2023 */
+.fn-impact__photo img,.fn-impact__photo:hover img{filter:none;aspect-ratio:1753/680}
+.fn-impact__photo figcaption{display:none}
+.fn-impact__head{display:block}.fn-impact__head>p{margin-top:18px;max-width:60ch}
+.fn-impact__stats{border-top:0;border-radius:20px}
+.fn-impact__stats dt{font-weight:750;font-size:clamp(2.2rem,4vw,3.9rem)}
+.mp-quote{padding-top:clamp(56px,8vw,110px);overflow:hidden}
+.mp-quote__grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,6vw,96px);align-items:center}
+.mp-quote img{display:block;width:100%;height:560px;object-fit:cover;object-position:50% 0;background:linear-gradient(#c4142e,#7d0a1e);border-radius:20px 20px 0 0;padding:28px 28px 0}
+.mp-quote blockquote{margin:0 0 48px}.mp-quote blockquote p{margin:0 0 28px;font-weight:650;font-size:clamp(1.5rem,2.7vw,2.5rem);line-height:1.28;letter-spacing:-.02em}
+.mp-quote footer{color:var(--fn-ink-2)}.mp-quote footer strong{display:block;color:var(--fn-ink);font-size:1.1rem}
+.fn-statement::before{display:none}.fn-statement__grid{display:block}
+.fn-statement__text{font-weight:600;font-size:clamp(1.5rem,2.9vw,2.6rem);line-height:1.28}.fn-statement__text::first-letter{color:inherit}
+.fn-programs__num{display:none}.fn-programs__panel,.fn-join form,.fn-library__book,.journal-card--lead,.fn-journal__art,.fn-journal__thumb{border-radius:20px;border-top:0}
+
+@media(max-width:960px){
+  .fn-hero__grid{display:block;min-height:0;padding-top:min(88vw,460px);padding-bottom:44px}
+  .fn-hero__copy{width:auto}.fn-hero h1{font-size:clamp(2.5rem,11.5vw,4.4rem)}
+  .mp-stage{height:auto;width:156vw;right:-9vw;-webkit-mask-image:linear-gradient(#000 64%,transparent);mask-image:linear-gradient(#000 64%,transparent)}
+  .mp-quote__grid{grid-template-columns:1fr}.mp-quote{padding-bottom:56px}.mp-quote blockquote{order:-1;margin:0}.mp-quote img{height:420px;object-fit:contain;object-position:50% 0;border-radius:20px}
+}
+@media(max-width:640px){
+  .fn-vision__missions li,.fn-vision__missions li+li{display:block;margin:0 0 40px;border:0}
+  .fn-vision__missions img{width:100%;margin-bottom:14px}
+  .fn-impact__photo img{aspect-ratio:4/3}
+}
+@media(prefers-reduced-motion:reduce){.mp-stage__flag{animation:none}}
+.fn-impact__photo img{height:auto}
+.reader-section.section-dark .reader-heading :is(h2,.fn-label,.text-link){color:#fff}
+.flip-reader .book-desk{background:#f3e6e7}
+.fn-bleed img,.fn-bleed:hover img{filter:none;aspect-ratio:1753/680}
+.fn-bleed figcaption{position:static;background:none;padding:12px 0 0;max-width:none}
+.publication-hero h1{font-size:clamp(2.2rem,4.4vw,4rem)}

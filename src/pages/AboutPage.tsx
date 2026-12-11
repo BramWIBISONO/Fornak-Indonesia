@@ -19,8 +19,8 @@ export function AboutPage({ navigate }: { navigate: Navigate }) {
       <div className="fn-wrap">
         <figure className="fn-bleed">
           <img
-            src={sitePath('/assets/images/peserta-laporan-2023.webp')}
-            width={1250} height={605}
+            src={sitePath('/assets/images/peserta-2023-1753.webp')}
+            width={1753} height={680}
             alt={tr('Peserta Silaturahmi Kebangsaan di Jawa Tengah')}
           />
           <figcaption>{tr('Silaturahmi Kebangsaan Umat Kristen se-Jawa Tengah · Laporan 2023')}</figcaption>

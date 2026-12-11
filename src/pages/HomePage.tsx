@@ -9,7 +9,6 @@ import { ProgramExplorer } from '../features/discovery/ProgramExplorer';
 import { ImpactNumber } from '../features/experience/ImpactNumber';
 import { MissionExplorer } from '../features/experience/MissionExplorer';
 import { PublicationShelf } from '../features/experience/PublicationShelf';
-import { ArchiveSpread } from '../features/experience/ArchiveSpread';
 import { JoinForum } from '../features/experience/JoinForum';
 import { Link, type Navigate } from '../components/Link';
 
@@ -49,7 +48,6 @@ function Highlighted({ text }: { text: string }) {
   );
 }
 
-const ticker = ['Bagi Tuhan, Bagi Indonesia', 'Menyatukan', 'Menyuarakan', 'Menggerakkan'];
 
 export function HomePage({ navigate }: { navigate: Navigate }) {
   const [lead, ...rest] = localArticles.slice(0, 3);
@@ -61,7 +59,10 @@ export function HomePage({ navigate }: { navigate: Navigate }) {
   return (
     <div className="fn-home">
       <section className="fn-hero" aria-labelledby="opening-title">
-        <img className="fn-hero__wm" src={sitePath('/assets/images/fornak-logo-mark.webp')} alt="" aria-hidden="true" width="600" height="600" />
+        <div className="mp-stage" aria-hidden="true">
+          <img className="mp-stage__bg" src={sitePath('/assets/images/hero-latar-1920.webp')} srcSet={[800, 1280, 1920].map((w) => sitePath(`/assets/images/hero-latar-${w}.webp`) + ` ${w}w`).join(', ')} sizes="(max-width: 960px) 160vw, 88vw" width="1920" height="1284" alt="" fetchPriority="high" />
+          <img className="mp-stage__flag" src={sitePath('/assets/images/hero-bendera-1260.webp')} width="1260" height="800" alt="" fetchPriority="high" />
+        </div>
         <div className="fn-wrap fn-hero__grid">
           <div className="fn-hero__copy">
             <p className="fn-label">Forum Nasionalisme Kristen Indonesia</p>
@@ -79,31 +80,8 @@ export function HomePage({ navigate }: { navigate: Navigate }) {
               <Link to="/jurnal" navigate={navigate} className="fn-link">{tr("Jelajahi Jurnal")} <ArrowRight size={16} aria-hidden="true" /></Link>
             </div>
           </div>
-          <ArchiveSpread />
-        </div>
-        <div className="fn-wrap">
-          <dl className="fn-facts">
-            <div><dt>{tr("Semboyan")}</dt><dd>{tr(organization.tagline)}</dd></div>
-            <div><dt>{tr("Sekretariat")}</dt><dd>Surakarta, Jawa Tengah</dd></div>
-            <div><dt>{tr("Badan hukum")}</dt><dd>AHU-0001708.AH.01.07.Tahun 2024</dd></div>
-          </dl>
         </div>
       </section>
-
-      <div className="fn-marquee" aria-hidden="true">
-        <div className="fn-marquee__track">
-          {[0, 1].map((copy) => (
-            <div className="fn-marquee__set" key={copy}>
-              {ticker.map((t) => (
-                <span key={t}>{tr(t)}<i /></span>
-              ))}
-              {ticker.map((t) => (
-                <span key={t + '2'}>{tr(t)}<i /></span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
 
       <section className="fn-statement" data-reveal>
         <div className="fn-wrap fn-statement__grid">
@@ -138,8 +116,9 @@ export function HomePage({ navigate }: { navigate: Navigate }) {
           </header>
           <figure className="fn-impact__photo">
             <img
-              src={sitePath("/assets/images/peserta-laporan-2023.webp")}
-              width="1250" height="605"
+              src={sitePath("/assets/images/peserta-2023-merah-1753.webp")}
+              srcSet={[720, 1100, 1753].map((w) => sitePath(`/assets/images/peserta-2023-merah-${w}.webp`) + ` ${w}w`).join(", ")}
+              sizes="100vw" width="1753" height="680"
               alt="Peserta duduk berderet dalam dokumentasi Silaturahmi Kebangsaan."
               loading="lazy"
             />
@@ -158,6 +137,16 @@ export function HomePage({ navigate }: { navigate: Navigate }) {
               {tr("Baca laporan kegiatan 2023 →")}
             </Link>
           </p>
+        </div>
+      </section>
+
+      <section className="mp-quote" data-reveal>
+        <div className="fn-wrap mp-quote__grid">
+          <img src={sitePath('/assets/images/ketua-umum-728.webp')} width="716" height="1312" loading="lazy" alt={tr("Foto dari halaman sambutan Ketua Umum, laporan kegiatan 2023")} />
+          <blockquote>
+            <p>{tr("“Kami percaya tali silaturahmi yang terjalin ini lebih dari sekadar ikatan persaudaraan satu bangsa, tetapi juga satu iman, satu hati, dan satu tujuan.”")}</p>
+            <footer><strong>Hanny Setiawan</strong>{tr("Ketua Umum FORNAK, sambutan laporan 2023")}</footer>
+          </blockquote>
         </div>
       </section>
 

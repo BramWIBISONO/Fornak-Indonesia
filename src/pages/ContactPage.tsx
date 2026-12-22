@@ -8,6 +8,7 @@ export function ContactPage() {
     <>
       <PageHero
         eyebrow={tr("Kontak & Kesekretariatan")}
+        photo={["kepala-kontak", 560, 960, "miring", "50% 100%"]}
         title={tr("Hubungi FORNAK")}
         intro={tr("Hubungi admin FORNAK untuk informasi organisasi, kerja sama, publikasi, dan korespondensi kelembagaan.")}
       />

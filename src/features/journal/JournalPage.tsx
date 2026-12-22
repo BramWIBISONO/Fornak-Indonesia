@@ -6,12 +6,13 @@ import { innOpinions, innOpinionSource } from './innIndex';
 import { getLocalArticle, localArticles } from './localArticles';
 import type { LocalArticle } from './types';
 import { EditorialCover } from './EditorialCover';
+import { PageHero } from '../../components/ui';
 import './journal.css';
 
 type Navigate = (path: string) => void;
 
 const formatDate = (value?: string) => {
-  if (!value) return 'Naskah FORNAK';
+  if (!value) return tr('Naskah FORNAK');
   return new Intl.DateTimeFormat(document.documentElement.lang, {
     day: 'numeric',
     month: 'long',
@@ -69,16 +70,16 @@ export function JournalPage({ navigate }: { navigate: Navigate }) {
 
   return (
     <div className="journal-page">
-      <header className="journal-hero" data-reveal>
-        <div className="journal-shell journal-hero__grid">
-          <div>
-            <p className="minimal-kicker">{tr("Iman dan kehidupan publik")}</p><h1>{tr("Jurnal FORNAK")}</h1>
-            <p className="journal-deck">{tr("Ruang untuk renungan kebangsaan, kajian publik, dan percakapan kritis yang mendorong gereja mengambil bagian dalam transformasi bangsa.")}</p>
-            <a className="folio-button" href="#naskah-pilihan">{tr("Baca pilihan redaksi ↓")}</a> <a className="journal-archive-link" href="#indeks-opini">{tr("Arsip opini")}</a>
-          </div>
-          <InternalLink to={'/jurnal/'+localArticles[0].slug} navigate={navigate} className="journal-issue"><span>{tr("Jurnal FORNAK")}</span><EditorialCover category={localArticles[0].category} title={localArticles[0].title}/><strong>{tr(localArticles[0].title)}</strong><small>{localArticles[0].author} ↗</small></InternalLink>
+      <PageHero
+        photo={['misi-menyuarakan', 560, 880]}
+        title={tr("Jurnal FORNAK")}
+        intro={tr("Ruang untuk renungan kebangsaan, kajian publik, dan percakapan kritis yang mendorong gereja mengambil bagian dalam transformasi bangsa.")}
+      >
+        <div className="fn-actions">
+          <a className="fn-btn fn-btn--light" href="#naskah-pilihan">{tr("Baca pilihan redaksi ↓")}</a>
+          <a className="fn-link" href="#indeks-opini">{tr("Arsip opini")}</a>
         </div>
-      </header>
+      </PageHero>
 
       <section id="naskah-pilihan" className="journal-featured" data-reveal>
         <div className="journal-shell">

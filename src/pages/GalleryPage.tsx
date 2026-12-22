@@ -56,6 +56,7 @@ export function GalleryPage() {
     <>
       <PageHero
         eyebrow={tr("Galeri & Arsip Visual")}
+        photo={["kepala-tentang", 560, 774]}
         title={tr("Dokumentasi Visual & Pernyataan Publik")}
         intro={tr("Telusuri manifesto, pernyataan sikap, dan materi visual FORNAK menurut topik.")}
       />

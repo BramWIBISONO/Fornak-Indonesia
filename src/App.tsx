@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { sitePath, routePath } from './content/sitePath';
 import { useLocale, tr } from './features/language';
 import { organization } from './content/organization';
@@ -76,9 +77,14 @@ export default function App() {
       return;
     }
     window.history.pushState({}, '', sitePath(nextPath));
-    setPath(nextPath);
-    requestAnimationFrame(()=>document.getElementById('main-content')?.focus({preventScroll:true}));
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    const show = () => {
+      flushSync(() => setPath(nextPath));
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      document.getElementById('main-content')?.focus({ preventScroll: true });
+    };
+    // Peralihan halus antarhalaman; browser lama langsung berpindah seperti biasa.
+    if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(show);
+    else show();
   };
 
   return (

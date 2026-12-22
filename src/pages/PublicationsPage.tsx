@@ -15,6 +15,7 @@ export function PublicationsPage({ navigate }: { navigate: Navigate }) {
       <PageHero
         eyebrow={tr("Publikasi FORNAK")}
         title={tr("Perpustakaan digital")}
+        art={<div className="mp-fan" aria-hidden="true">{[publications[2], publications[1], publications[0]].map((p) => <img key={p.slug} src={p.cover} width={480} height={p.coverHeightAt480} alt="" />)}</div>}
         intro={tr("Baca dan unduh kajian FORNAK tentang gereja, kekuasaan, dan kehidupan berbangsa.")}
       />
 

@@ -32,7 +32,8 @@ Hasil produksi berada di folder `dist`.
 - `src/content/publications.ts` — metadata dan ringkasan tiga publikasi.
 - `src/content/gallery.ts` — arsip visual dan teks alternatif.
 - `src/premium.css` — design tokens dan sistem layout dasar.
-- `src/polish.css` — penyempurnaan visual; dimuat terakhir (lihat `src/main.tsx`).
+- `src/merah-putih.css` — arah visual terbaru; dimuat paling akhir (lihat `src/main.tsx`).
+- `src/design.css` — gaya komponen `fn-*`.
 - `public/assets/images` — salinan WebP responsif.
 - `public/assets/documents` — PDF asli untuk pembaca dan unduhan.
 - `ASSET_MANIFEST.json` — hash, dimensi, duplikat, dan keluaran aset.

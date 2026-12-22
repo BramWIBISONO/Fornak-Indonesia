@@ -4,8 +4,8 @@ import { tr } from '../features/language';
 import { sitePath } from '../content/sitePath';
 import { organization } from '../content/organization';
 import { localArticles } from '../features/journal/localArticles';
-import { EditorialCover } from '../features/journal/EditorialCover';
-import { ProgramExplorer } from '../features/discovery/ProgramExplorer';
+import { ProgramGrid } from '../features/discovery/ProgramGrid';
+import { WavingFlag } from '../features/experience/WavingFlag';
 import { ImpactNumber } from '../features/experience/ImpactNumber';
 import { MissionExplorer } from '../features/experience/MissionExplorer';
 import { PublicationShelf } from '../features/experience/PublicationShelf';
@@ -50,7 +50,7 @@ function Highlighted({ text }: { text: string }) {
 
 
 export function HomePage({ navigate }: { navigate: Navigate }) {
-  const [lead, ...rest] = localArticles.slice(0, 3);
+  const [lead, ...rest] = localArticles.slice(0, 5);
   const line1 = tr("Iman yang");
   const line2 = tr("bekerja untuk");
   const line3 = tr("Indonesia.");
@@ -61,7 +61,7 @@ export function HomePage({ navigate }: { navigate: Navigate }) {
       <section className="fn-hero" aria-labelledby="opening-title">
         <div className="mp-stage" aria-hidden="true">
           <img className="mp-stage__bg" src={sitePath('/assets/images/hero-latar-1920.webp')} srcSet={[800, 1280, 1920].map((w) => sitePath(`/assets/images/hero-latar-${w}.webp`) + ` ${w}w`).join(', ')} sizes="(max-width: 960px) 160vw, 88vw" width="1920" height="1284" alt="" fetchPriority="high" />
-          <img className="mp-stage__flag" src={sitePath('/assets/images/hero-bendera-1260.webp')} width="1260" height="800" alt="" fetchPriority="high" />
+          <WavingFlag />
         </div>
         <div className="fn-wrap fn-hero__grid">
           <div className="fn-hero__copy">
@@ -101,7 +101,7 @@ export function HomePage({ navigate }: { navigate: Navigate }) {
             <p className="fn-label">{tr("Program")}</p>
             <h2 id="program-title">{tr("Program kerja FORNAK.")}</h2>
           </header>
-          <ProgramExplorer />
+          <ProgramGrid />
         </div>
       </section>
 
@@ -110,9 +110,11 @@ export function HomePage({ navigate }: { navigate: Navigate }) {
           <header className="fn-impact__head">
             <div>
               <p className="fn-label">{tr("Jejak kerja 2023")}</p>
-              <h2 id="impact-title">{tr("Silaturahmi Kebangsaan Umat Kristen se-Jawa Tengah")}</h2>
+              <h2 id="impact-title">
+                {tr("Silaturahmi Kebangsaan Umat Kristen se-Jawa Tengah").split(/(se-Jawa Tengah)/).map((part, i) => i === 1 ? <span className="mp-nowrap" key={i}>{part}</span> : part)}
+              </h2>
             </div>
-            <p>{tr("Progress Report 2023 mencatat kehadiran hamba Tuhan, pelajar, dan mahasiswa dalam silaturahmi ini.")}</p>
+            <p>{tr("Digelar di Holy Stadium, Semarang, bersama Yayasan Terang Bangsa dan didukung Badan Pembinaan Ideologi Pancasila (BPIP).")}</p>
           </header>
           <figure className="fn-impact__photo">
             <img
@@ -150,38 +152,27 @@ export function HomePage({ navigate }: { navigate: Navigate }) {
         </div>
       </section>
 
-      <section className="fn-journal" aria-labelledby="journal-title" data-reveal>
+      <section className="mp-journal" aria-labelledby="journal-title" data-reveal>
         <div className="fn-wrap">
-          <header className="fn-journal__head">
-            <div>
-              <p className="fn-label">{tr("Jurnal FORNAK")}</p>
-              <h2 id="journal-title">{tr("Pilihan redaksi")}</h2>
-            </div>
+          <header className="mp-head">
+            <h2 id="journal-title">{tr("Pilihan redaksi")}</h2>
             <Link to="/jurnal" navigate={navigate} className="fn-link">{tr("Semua tulisan →")}</Link>
           </header>
-          <div className="fn-journal__grid">
-            {lead && (
-              <article className="fn-journal__lead">
-                <div className="fn-journal__art"><EditorialCover category={lead.category} title={lead.title} /></div>
-                <p className="fn-label">{tr(lead.category)}</p>
-                <h3><Link to={'/jurnal/' + lead.slug} navigate={navigate}>{tr(lead.title)}</Link></h3>
-                <p>{tr(lead.summary)}</p>
-                <small>{lead.author} · {lead.readingTime} {tr("menit baca")}</small>
-              </article>
-            )}
-            <div className="fn-journal__list">
+          <div className="mp-journal__grid">
+            <article className="mp-lead">
+              <h3><Link to={'/jurnal/' + lead.slug} navigate={navigate}>{tr(lead.title)}</Link></h3>
+              <p>{tr(lead.summary)}</p>
+              <p className="mp-meta">{lead.author}, {lead.readingTime} {tr("menit baca")}</p>
+            </article>
+            <ul className="mp-rows">
               {rest.map((a) => (
-                <article key={a.slug}>
-                  <div className="fn-journal__thumb"><EditorialCover category={a.category} title={a.title} /></div>
-                  <div>
-                    <p className="fn-label">{tr(a.category)}</p>
-                    <h3><Link to={'/jurnal/' + a.slug} navigate={navigate}>{tr(a.title)}</Link></h3>
-                    <p>{tr(a.summary)}</p>
-                    <small>{a.author} · {a.readingTime} {tr("menit baca")}</small>
-                  </div>
-                </article>
+                <li key={a.slug}>
+                  <h3><Link to={'/jurnal/' + a.slug} navigate={navigate}>{tr(a.title)}</Link></h3>
+                  <p className="mp-meta">{tr(a.category)}, {a.readingTime} {tr("menit baca")}</p>
+                  <ArrowRight size={20} aria-hidden="true" />
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </div>
       </section>

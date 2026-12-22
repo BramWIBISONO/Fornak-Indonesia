@@ -239,12 +239,12 @@ function MotifEconomic(w: number, h: number) {
 /* ── Motif registry ──────────────────────────────────────────────────── */
 
 const motifConfigs: Record<string, MotifConfig> = {
-  convergence: { bg: '#780D23', fg: '#F0C8A5', render: MotifConvergence },
-  justice:     { bg: '#3D2214', fg: '#D4B896', render: MotifJustice },
-  horizon:     { bg: '#2C1A12', fg: '#E8C9A0', render: MotifHorizon },
-  islands:     { bg: '#1A3830', fg: '#9DBFA0', render: MotifIslands },
-  transform:   { bg: '#2A1F18', fg: '#C4A882', render: MotifTransformation },
-  economic:    { bg: '#1A2630', fg: '#B8A878', render: MotifEconomic },
+  convergence: { bg: '#8E0E27', fg: '#FFE3E5', render: MotifConvergence },
+  justice:     { bg: '#5E0A1B', fg: '#FFE3E5', render: MotifJustice },
+  horizon:     { bg: '#A9122B', fg: '#FFE3E5', render: MotifHorizon },
+  islands:     { bg: '#6F0A1F', fg: '#FFE3E5', render: MotifIslands },
+  transform:   { bg: '#4C0612', fg: '#FFE3E5', render: MotifTransformation },
+  economic:    { bg: '#7D0C22', fg: '#FFE3E5', render: MotifEconomic },
 };
 
 /* ── Article → motif mapping ─────────────────────────────────────────── */

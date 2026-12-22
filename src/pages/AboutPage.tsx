@@ -3,7 +3,7 @@ import { tr } from '../features/language';
 import { sitePath } from '../content/sitePath';
 import { organization } from '../content/organization';
 import { MissionExplorer } from '../features/experience/MissionExplorer';
-import { ProgramExplorer } from '../features/discovery/ProgramExplorer';
+import { ProgramGrid } from '../features/discovery/ProgramGrid';
 import { Link, type Navigate } from '../components/Link';
 import { PageHero } from '../components/ui';
 
@@ -12,6 +12,7 @@ export function AboutPage({ navigate }: { navigate: Navigate }) {
     <>
       <PageHero
         eyebrow={tr('Tentang FORNAK')}
+        photo={['doa-bersama', 880, 1320, 'segitiga', '3% 50%']}
         title={tr('Iman dan kebangsaan.')}
         intro={tr('Kenali komunitas relawan Kristen yang membangun ruang dialog dan pelayanan bagi Indonesia.')}
       />
@@ -61,7 +62,7 @@ export function AboutPage({ navigate }: { navigate: Navigate }) {
             <p className="fn-label">{tr("Program kerja")}</p>
             <h2>{tr("Enam ruang kerja FORNAK.")}</h2>
           </header>
-          <ProgramExplorer />
+          <ProgramGrid />
         </div>
       </section>
 

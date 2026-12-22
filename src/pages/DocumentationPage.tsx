@@ -10,6 +10,7 @@ export function DocumentationPage({ navigate }: { navigate: Navigate }) {
     <>
       <PageHero
         eyebrow={tr("Kegiatan & dokumentasi")}
+        photo={["kepala-kegiatan", 560, 900]}
         title={tr("Arsip organisasi")}
         intro={tr("Telusuri foto arsip, pernyataan sikap, dan gagasan yang menyertai perjalanan FORNAK.")}
       />

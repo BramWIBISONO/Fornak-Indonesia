@@ -9,8 +9,7 @@ export function MissionExplorer() {
     <section className="fn-vision" aria-labelledby={id + '-title'} data-reveal>
       <div className="fn-wrap">
         <header className="fn-vision__head">
-          <p className="fn-label">{tr("Visi & misi")}</p>
-          <h2 id={id + '-title'}>{tr("Arah gerakan")} <em>FORNAK.</em></h2>
+          <h2 id={id + '-title'}>{tr("Visi & misi")}</h2>
         </header>
         <blockquote className="fn-vision__quote">
           <p>{tr(organization.vision + '.')}</p>

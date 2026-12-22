@@ -3,7 +3,7 @@ import { tr } from '../features/language';
 import { sitePath } from '../content/sitePath';
 import { organization } from '../content/organization';
 import { MissionExplorer } from '../features/experience/MissionExplorer';
-import { ProgramGrid } from '../features/discovery/ProgramGrid';
+import { ProgramExplorer } from '../features/discovery/ProgramExplorer';
 import { Link, type Navigate } from '../components/Link';
 import { PageHero } from '../components/ui';
 
@@ -62,7 +62,7 @@ export function AboutPage({ navigate }: { navigate: Navigate }) {
             <p className="fn-label">{tr("Program kerja")}</p>
             <h2>{tr("Enam ruang kerja FORNAK.")}</h2>
           </header>
-          <ProgramGrid />
+          <ProgramExplorer />
         </div>
       </section>
 

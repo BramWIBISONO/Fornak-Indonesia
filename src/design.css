@@ -834,12 +834,12 @@ section.report-feature h2, .documentation-feature h2, .archive-strip h2 { font: 
 /* ============================================================================
    PENGUNGKAP (scroll reveal) — halus, hanya opacity + transform
    ============================================================================ */
-@media (prefers-reduced-motion: no-preference) {
-  .fn-vision__missions li, .fn-impact__stats > div, .fn-journal article { transition: opacity .8s var(--fn-ease), transform .8s var(--fn-ease); }
-  [data-reveal]:not(.is-revealed) :is(.fn-vision__missions li, .fn-impact__stats > div, .fn-journal article) { opacity: 0; transform: translateY(22px); }
-  [data-reveal].is-revealed .fn-vision__missions li:nth-child(2), [data-reveal].is-revealed .fn-impact__stats > div:nth-child(2), [data-reveal].is-revealed .fn-journal article:nth-child(2) { transition-delay: .12s; }
-  [data-reveal].is-revealed .fn-vision__missions li:nth-child(3), [data-reveal].is-revealed .fn-impact__stats > div:nth-child(3) { transition-delay: .24s; }
-  [data-reveal].is-revealed .fn-impact__stats > div:nth-child(4) { transition-delay: .36s; }
+/* Isi selalu tampil; gerak masuk mengikuti posisi gulir, jadi tidak pernah tertinggal kosong. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .fn-vision__missions li, .mp-lead, .mp-book { animation: fn-masuk linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+    @keyframes fn-masuk { from { transform: translateY(44px); } to { transform: none; } }
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

@@ -4,7 +4,7 @@ import { tr } from '../features/language';
 import { sitePath } from '../content/sitePath';
 import { organization } from '../content/organization';
 import { localArticles } from '../features/journal/localArticles';
-import { ProgramGrid } from '../features/discovery/ProgramGrid';
+import { ProgramExplorer } from '../features/discovery/ProgramExplorer';
 import { WavingFlag } from '../features/experience/WavingFlag';
 import { ImpactNumber } from '../features/experience/ImpactNumber';
 import { MissionExplorer } from '../features/experience/MissionExplorer';
@@ -96,25 +96,27 @@ export function HomePage({ navigate }: { navigate: Navigate }) {
             <p className="fn-label">{tr("Program")}</p>
             <h2 id="program-title">{tr("Program kerja FORNAK.")}</h2>
           </header>
-          <ProgramGrid />
+          <ProgramExplorer />
         </div>
       </section>
 
       <section className="mp-event" aria-labelledby="impact-title">
-        <img
-          className="mp-event__photo"
-          src={sitePath("/assets/images/peserta-2023-merah-1753.webp")}
-          srcSet={[720, 1100, 1753].map((w) => sitePath(`/assets/images/peserta-2023-merah-${w}.webp`) + ` ${w}w`).join(", ")}
-          sizes="(max-width: 760px) 240vw, 125vw" width="1753" height="680" loading="lazy"
-          alt={tr("Peserta Silaturahmi Kebangsaan di Jawa Tengah")}
-        />
-        <div className="fn-wrap mp-event__body">
+        <div className="fn-wrap">
           <header>
             <h2 id="impact-title">
               {tr("Silaturahmi Kebangsaan Umat Kristen se-Jawa Tengah").split(/(se-Jawa Tengah)/).map((part, i) => i === 1 ? <span className="mp-nowrap" key={i}>{part}</span> : part)}
             </h2>
             <p>{tr("Digelar di Holy Stadium, Semarang, bersama Yayasan Terang Bangsa dan didukung Badan Pembinaan Ideologi Pancasila (BPIP).")}</p>
           </header>
+        </div>
+        <img
+          className="mp-event__photo"
+          src={sitePath("/assets/images/peserta-2023-merah-1753.webp")}
+          srcSet={[720, 1100, 1753].map((w) => sitePath(`/assets/images/peserta-2023-merah-${w}.webp`) + ` ${w}w`).join(", ")}
+          sizes="(max-width: 760px) 200vw, 100vw" width="1753" height="680" loading="lazy"
+          alt={tr("Peserta Silaturahmi Kebangsaan di Jawa Tengah")}
+        />
+        <div className="fn-wrap">
           <dl className="mp-event__stats">
             {stats.map((s) => (
               <div key={s.value}>
@@ -130,7 +132,7 @@ export function HomePage({ navigate }: { navigate: Navigate }) {
       </section>
 
       <section className="mp-chair" data-reveal>
-        <div className="fn-wrap mp-chair__grid">
+        <div className="mp-chair__grid">
           <div className="mp-chair__photo">
             <img src={sitePath('/assets/images/ketua-umum-728.webp')} width="716" height="1312" loading="lazy" alt={tr("Foto dari halaman sambutan Ketua Umum, laporan kegiatan 2023")} />
           </div>
@@ -149,7 +151,7 @@ export function HomePage({ navigate }: { navigate: Navigate }) {
           </header>
           <div className="mp-journal__grid">
             <article className="mp-lead">
-              <img src={sitePath('/assets/images/kepala-kegiatan-900.webp')} width="900" height="903" loading="lazy" alt="" />
+              <div className="mp-lead__art"><img src={sitePath('/assets/images/merah-putih-sungai-900.webp')} width="900" height="1347" loading="lazy" alt="" /></div>
               <h3><Link to={'/jurnal/' + lead.slug} navigate={navigate}>{tr(lead.title)}</Link></h3>
               <p>{tr(lead.summary)}</p>
               <p className="mp-meta">{lead.author}, {lead.readingTime} {tr("menit baca")}</p>

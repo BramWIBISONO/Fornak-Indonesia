@@ -11,20 +11,17 @@ export function PublicationShelf({ navigate }: { navigate: Navigate }) {
           <h2 id="shelf-title">{tr('Publikasi FORNAK')}</h2>
           <Link className="fn-link" to="/publikasi" navigate={navigate}>{tr('Semua publikasi')} <ArrowRight size={17} aria-hidden="true" /></Link>
         </header>
-        <div className="mp-shelf__grid">
-          {publications.map((book, i) => (
-            <article key={book.slug} className={i === 0 ? 'mp-book is-lead' : 'mp-book'}>
+        <div className="mp-shelf__row">
+          {publications.map((book) => (
+            <article key={book.slug} className="mp-book">
               <Link to={'/publikasi/' + book.slug} navigate={navigate} className="mp-book__cover">
-                <img src={book.cover} srcSet={book.coverSrcSet} sizes={i === 0 ? '(max-width: 760px) 60vw, 330px' : '170px'} width={480} height={book.coverHeightAt480} loading="lazy" alt={book.shortTitle} />
+                <img src={book.cover} srcSet={book.coverSrcSet} sizes="(max-width: 760px) 70vw, 340px" width={480} height={book.coverHeightAt480} loading="lazy" alt={book.shortTitle} />
               </Link>
-              <div className="mp-book__copy">
-                <h3><Link to={'/publikasi/' + book.slug} navigate={navigate}>{i === 0 ? book.title : book.shortTitle}</Link></h3>
-                <p className="mp-meta">{book.author ? book.author + ', ' : ''}{book.pages} {tr('halaman')}</p>
-                {i === 0 && <p>{tr(book.summary)}</p>}
-                <div className="fn-actions">
-                  <Link className={i === 0 ? 'fn-btn' : 'fn-link'} to={'/publikasi/' + book.slug} navigate={navigate}>{tr('Baca publikasi')}</Link>
-                  <a className="fn-link" href={book.pdf} download><Download size={16} aria-hidden="true" /> {tr('Unduh PDF')}</a>
-                </div>
+              <h3><Link to={'/publikasi/' + book.slug} navigate={navigate}>{book.shortTitle}</Link></h3>
+              <p>{book.author ? book.author + ', ' : ''}{book.pages} {tr('halaman')}</p>
+              <div className="fn-actions">
+                <Link className="fn-btn fn-btn--light" to={'/publikasi/' + book.slug} navigate={navigate}>{tr('Baca publikasi')}</Link>
+                <a className="fn-link" href={book.pdf} download><Download size={16} aria-hidden="true" /> {tr('Unduh PDF')}</a>
               </div>
             </article>
           ))}

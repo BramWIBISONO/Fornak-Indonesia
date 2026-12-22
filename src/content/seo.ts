@@ -1,6 +1,7 @@
 import { innOpinions } from '../features/journal/innIndex';
 import { pageMeta } from './pageMeta';
 import { publications } from './publications';
+import { series, seriesPath } from './series';
 import { localArticles } from '../features/journal/localArticles';
 
 export const siteOrigin = (import.meta.env?.VITE_SITE_ORIGIN || 'https://fornakindonesia.org').replace(/\/$/,'');
@@ -8,6 +9,7 @@ export const pages = {
   ...pageMeta,
   ...Object.fromEntries(innOpinions.map(a=>['/jurnal/opini/'+a.slug,{title:a.title+' | Opini INN · FORNAK',description:a.title+' — '+a.author}])),
   ...Object.fromEntries(publications.map(p=>['/publikasi/'+p.slug,{title:p.shortTitle+' | FORNAK Indonesia',description:p.summary}])),
+  ...Object.fromEntries(series.map(s=>[seriesPath(s),{title:s.title+' | Seri FORNAK',description:s.summary}])),
   ...Object.fromEntries(localArticles.map(a=>['/jurnal/'+a.slug,{title:a.title+' | Jurnal FORNAK',description:a.summary}])),
 };
 export function structuredData(path:string){

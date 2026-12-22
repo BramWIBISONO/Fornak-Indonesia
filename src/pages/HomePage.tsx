@@ -9,6 +9,7 @@ import { WavingFlag } from '../features/experience/WavingFlag';
 import { ImpactNumber } from '../features/experience/ImpactNumber';
 import { MissionExplorer } from '../features/experience/MissionExplorer';
 import { PublicationShelf } from '../features/experience/PublicationShelf';
+import { SeriesRow } from '../features/series/SeriesRow';
 import { JoinForum } from '../features/experience/JoinForum';
 import { Link, type Navigate } from '../components/Link';
 
@@ -163,6 +164,14 @@ export function HomePage({ navigate }: { navigate: Navigate }) {
             </ul>
           </div>
         </div>
+      </section>
+
+      <section className="mp-seri-lain mp-seri-lain--home" aria-labelledby="seri-title">
+        <div className="fn-wrap mp-head">
+          <h2 id="seri-title">{tr("Seri slide terbaru")}</h2>
+          <Link to="/publikasi" navigate={navigate} className="fn-link">{tr("Semua publikasi")} <ArrowRight size={17} aria-hidden="true" /></Link>
+        </div>
+        <SeriesRow navigate={navigate} />
       </section>
 
       <PublicationShelf navigate={navigate} />

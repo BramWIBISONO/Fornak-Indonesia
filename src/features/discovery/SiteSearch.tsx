@@ -3,6 +3,7 @@ import { useRef, useState } from 'react';
 import { Search, X } from 'lucide-react';
 import { localArticles } from '../journal/localArticles';
 import { innOpinions } from '../journal/innIndex';
+import { series, seriesPath } from '../../content/series';
 import { publications } from '../../content/publications';
 
 type Entry = { title:string; path:string; group:string; terms:string };
@@ -10,6 +11,7 @@ const index: Entry[] = [
   ...[['Beranda','/'],['Tentang FORNAK','/tentang'],['Jurnal FORNAK','/jurnal'],['Pemikiran dan kajian','/pemikiran'],['Perpustakaan digital','/publikasi'],['Dokumentasi','/kegiatan'],['Galeri','/galeri'],['Kontak sekretariat','/kontak']].map(([title,path])=>({title,path,group:'Halaman',terms:''})),
   ...localArticles.map(a=>({title:a.title,path:'/jurnal/'+a.slug,group:'Jurnal FORNAK',terms:[a.category,a.author,a.summary].join(' ')})),
   ...publications.map(p=>({title:p.title,path:'/publikasi/'+p.slug,group:'Publikasi',terms:[p.category,p.author,p.summary].join(' ')})),
+  ...series.map(s=>({title:s.title,path:seriesPath(s),group:'Seri slide',terms:[s.topic,s.author,s.summary].join(' ')})),
   ...innOpinions.map(a=>({title:a.title,path:'/jurnal/opini/'+a.slug,group:'Opini INN Indonesia',terms:a.author})),
 ];
 

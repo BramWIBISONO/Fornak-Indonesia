@@ -1,6 +1,6 @@
 import { useId, useState, type KeyboardEvent } from 'react';
 import { organization } from '../../content/organization';
-import { publications } from '../../content/publications';
+import { getPublication } from '../../content/publications';
 import { sitePath } from '../../content/sitePath';
 import { tr } from '../language';
 
@@ -51,7 +51,7 @@ export function ProgramExplorer({ title, titleId }: { title: string; titleId?: s
           <div key={name} className={'mp-prog__art' + (i === active ? ' is-on' : i === before ? ' was-on' : '')} aria-hidden="true">
             {photo
               ? <img className={'is-' + photo.name} src={sitePath(`/assets/images/${photo.name}-${photo.widths.at(-1)}.webp`)} srcSet={photo.widths.map((w) => sitePath(`/assets/images/${photo.name}-${w}.webp`) + ` ${w}w`).join(', ')} sizes="(max-width: 960px) 160vw, 900px" width={photo.width} height={photo.height} loading="lazy" alt="" />
-              : [publications[1], publications[0]].map((p) => <img className="is-book" key={p.slug} src={p.cover} width="480" height={p.coverHeightAt480} loading="lazy" alt="" />)}
+              : [getPublication('gereja-di-persimpangan-kekuasaan')!, getPublication('posisi-teologis-habakuk')!].map((p) => <img className="is-book" key={p.slug} src={p.cover} width="480" height={p.coverHeightAt480} loading="lazy" alt="" />)}
           </div>
         ))}
         <p key={active} aria-live="polite">{tr(organization.programs[active])}</p>

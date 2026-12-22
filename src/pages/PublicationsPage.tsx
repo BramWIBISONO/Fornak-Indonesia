@@ -4,6 +4,7 @@ import { tr } from '../features/language';
 import { publications } from '../content/publications';
 import { Link, type Navigate } from '../components/Link';
 import { PageHero } from '../components/ui';
+import { SeriesRow } from '../features/series/SeriesRow';
 
 export function PublicationsPage({ navigate }: { navigate: Navigate }) {
   const [query, setQuery] = useState('');
@@ -60,6 +61,14 @@ export function PublicationsPage({ navigate }: { navigate: Navigate }) {
             ))}
           </div>
         </div>
+      </section>
+
+      <section id="seri" className="mp-seri-lain" aria-labelledby="seri-title">
+        <div className="fn-wrap mp-head">
+          <h2 id="seri-title">{tr("Seri slide")}</h2>
+          <p>{tr("Bacaan singkat yang bisa digeser, lengkap dengan naskah teksnya.")}</p>
+        </div>
+        <SeriesRow navigate={navigate} />
       </section>
     </>
   );

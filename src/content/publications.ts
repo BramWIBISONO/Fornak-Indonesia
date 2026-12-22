@@ -21,6 +21,27 @@ export type Publication = {
 
 export const publications: Publication[] = [
   {
+    slug: 'siapa-yang-membentuk-pikiran-jemaat',
+    title: 'Pendeta, Siapa yang Sedang Membentuk Pikiran Jemaat Kita?',
+    shortTitle: 'Siapa yang Membentuk Pikiran Jemaat?',
+    category: 'Artikel Reflektif',
+    author: 'Pdt. Dr. Hanny Setiawan',
+    pages: 17,
+    fileSize: '2,6 MB',
+    pdf: sitePath('/assets/documents/siapa-yang-membentuk-pikiran-jemaat.pdf'),
+    firstPage: sitePath('/assets/images/isi-siapa-yang-membentuk-pikiran-jemaat.webp'),
+    coverHeightAt480: 600,
+    cover: sitePath('/assets/images/sampul-siapa-yang-membentuk-pikiran-jemaat-900.jpg'),
+    coverSrcSet: [sitePath('/assets/images/sampul-siapa-yang-membentuk-pikiran-jemaat-480.jpg 480w'), sitePath('/assets/images/sampul-siapa-yang-membentuk-pikiran-jemaat-900.jpg 900w')].join(", "),
+    summary:
+      'Algoritma, media sosial, dan narasi politik ikut membentuk cara jemaat memahami dunia di luar gereja. Buku ini menjelaskan apa itu cognitive warfare, menghubungkannya dengan teologi publik, lalu mengajak pendeta mengambil tiga peran: Watchman, Shepherd, dan Teacher.',
+    highlights: [
+      'Pikiran manusia sebagai ruang kompetisi strategis di era algoritma dan kecerdasan buatan.',
+      'Sikap gereja yang nonpartisan, tetapi tetap mendidik jemaat sebagai warga negara.',
+      'Shomer ha-Lev, penjaga hati dan pikiran, sebagai gambaran tanggung jawab pendeta.',
+    ],
+  },
+  {
     slug: 'posisi-teologis-habakuk',
     title: 'Posisi Teologis Habakuk dan Tanggung Jawab Gereja Membaca Bangsa',
     shortTitle: 'Posisi Teologis Habakuk',

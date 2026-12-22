@@ -1983,5 +1983,140 @@
     "Read the machine translation",
     "阅读机器翻译",
     "閱讀機器翻譯"
+  ],
+  "Slide, geser atau pakai tombol panah": [
+    "Slides, swipe or use the arrow keys",
+    "幻灯片，可滑动或使用方向键",
+    "投影片，可滑動或使用方向鍵"
+  ],
+  "Slide": [
+    "Slide",
+    "幻灯片",
+    "投影片"
+  ],
+  "slide": [
+    "slides",
+    "张幻灯片",
+    "張投影片"
+  ],
+  "Slide sebelumnya": [
+    "Previous slide",
+    "上一张",
+    "上一張"
+  ],
+  "Slide berikutnya": [
+    "Next slide",
+    "下一张",
+    "下一張"
+  ],
+  "Baca sebagai teks": [
+    "Read as text",
+    "阅读文字版",
+    "閱讀文字版"
+  ],
+  "Unggahan asli di Facebook": [
+    "Original post on Facebook",
+    "Facebook 原帖",
+    "Facebook 原文"
+  ],
+  "Isi seri dalam teks": [
+    "The series as text",
+    "系列文字版",
+    "系列文字版"
+  ],
+  "Seri lainnya": [
+    "More series",
+    "更多系列",
+    "更多系列"
+  ],
+  "Seri slide": [
+    "Slide series",
+    "幻灯片系列",
+    "投影片系列"
+  ],
+  "Seri slide terbaru": [
+    "Latest slide series",
+    "最新幻灯片系列",
+    "最新投影片系列"
+  ],
+  "Bacaan singkat yang bisa digeser, lengkap dengan naskah teksnya.": [
+    "Short reads you can swipe through, each with its full text.",
+    "可滑动浏览的短篇内容，并附完整文字。",
+    "可滑動瀏覽的短篇內容，並附完整文字。"
+  ],
+  "Ketika Pertumbuhan Tak Lagi Terasa Seperti Pertumbuhan": [
+    "When Growth No Longer Feels Like Growth",
+    "当增长不再让人感到增长",
+    "當成長不再讓人感到成長"
+  ],
+  "Ketahanan Ekonomi Indonesia Sedang Melemah": [
+    "Indonesia’s Economic Resilience Is Weakening",
+    "印尼经济韧性正在减弱",
+    "印尼經濟韌性正在減弱"
+  ],
+  "Tubuh Kristus Hanya Satu": [
+    "There Is Only One Body of Christ",
+    "基督的身体只有一个",
+    "基督的身體只有一個"
+  ],
+  "Peta Gerakan Pentakosta Indonesia": [
+    "Mapping Indonesia’s Pentecostal Movement",
+    "印尼五旬节运动地图",
+    "印尼五旬節運動地圖"
+  ],
+  "One Heart": [
+    "One Heart",
+    "One Heart（同心）",
+    "One Heart（同心）"
+  ],
+  "Dua belas angka dari Indonesia Economic Outlook 2027 karya LPEM FEB UI, dari nilai tukar rupiah sampai belanja daerah.": [
+    "Twelve figures from the Indonesia Economic Outlook 2027 by LPEM FEB UI, from the rupiah exchange rate to regional spending.",
+    "选自 LPEM FEB UI《2027 年印尼经济展望》的十二个数字，从印尼盾汇率到地方支出。",
+    "選自 LPEM FEB UI《2027 年印尼經濟展望》的十二個數字，從印尼盾匯率到地方支出。"
+  ],
+  "Tiga indikator struktural yang perlu diperhatikan pemerintah dan investor, berdasarkan penilaian DBS Group Research.": [
+    "Three structural indicators the government and investors should watch, based on an assessment by DBS Group Research.",
+    "根据星展集团研究部的评估，政府和投资者应关注的三项结构性指标。",
+    "根據星展集團研究部的評估，政府和投資者應關注的三項結構性指標。"
+  ],
+  "Kesatuan gereja di tengah perbedaan tradisi, dibaca dari doa Yesus dalam Yohanes 17.": [
+    "The unity of the church amid different traditions, read through Jesus’ prayer in John 17.",
+    "从约翰福音第 17 章耶稣的祷告，看不同传统中的教会合一。",
+    "從約翰福音第 17 章耶穌的禱告，看不同傳統中的教會合一。"
+  ],
+  "Tujuh kota yang menandai awal gerakan Pentakosta di Nusantara, dari Temanggung sampai Batavia.": [
+    "Seven cities that marked the beginnings of the Pentecostal movement in the archipelago, from Temanggung to Batavia.",
+    "标志着群岛五旬节运动开端的七座城市，从 Temanggung 到巴达维亚。",
+    "標誌著群島五旬節運動開端的七座城市，從 Temanggung 到巴達維亞。"
+  ],
+  "Tiga prinsip untuk membangun kesatuan hati: buka hati, hancurkan tembok, bangun jembatan.": [
+    "Three principles for building unity of heart: open hearts, break down walls, build bridges.",
+    "建立同心的三项原则：敞开心、拆毁墙、搭建桥。",
+    "建立同心的三項原則：敞開心、拆毀牆、搭建橋。"
+  ],
+  "Artikel Reflektif": [
+    "Reflective article",
+    "反思文章",
+    "反思文章"
+  ],
+  "Algoritma, media sosial, dan narasi politik ikut membentuk cara jemaat memahami dunia di luar gereja. Buku ini menjelaskan apa itu cognitive warfare, menghubungkannya dengan teologi publik, lalu mengajak pendeta mengambil tiga peran: Watchman, Shepherd, dan Teacher.": [
+    "Algorithms, social media and political narratives help shape how congregations understand the world outside church. This book explains cognitive warfare, connects it to public theology, and invites pastors to take up three roles: Watchman, Shepherd and Teacher.",
+    "算法、社交媒体和政治叙事影响着会众如何理解教会以外的世界。本书解释什么是认知战，将其与公共神学相联系，并邀请牧者承担三种角色：守望者、牧人和教师。",
+    "演算法、社群媒體和政治敘事影響著會眾如何理解教會以外的世界。本書解釋什麼是認知戰，將其與公共神學相連結，並邀請牧者承擔三種角色：守望者、牧人和教師。"
+  ],
+  "Pikiran manusia sebagai ruang kompetisi strategis di era algoritma dan kecerdasan buatan.": [
+    "The human mind as an arena of strategic competition in the age of algorithms and artificial intelligence.",
+    "在算法与人工智能时代，人的思想成为战略竞争的场域。",
+    "在演算法與人工智慧時代，人的思想成為戰略競爭的場域。"
+  ],
+  "Sikap gereja yang nonpartisan, tetapi tetap mendidik jemaat sebagai warga negara.": [
+    "A nonpartisan church that still educates its members as citizens.",
+    "教会保持无党派立场，同时仍教导会众作为公民的责任。",
+    "教會保持無黨派立場，同時仍教導會眾作為公民的責任。"
+  ],
+  "Shomer ha-Lev, penjaga hati dan pikiran, sebagai gambaran tanggung jawab pendeta.": [
+    "Shomer ha-Lev, guardian of heart and mind, as a picture of the pastor’s responsibility.",
+    "以 Shomer ha-Lev（心与思想的守护者）描绘牧者的责任。",
+    "以 Shomer ha-Lev（心與思想的守護者）描繪牧者的責任。"
   ]
 }

@@ -10,6 +10,8 @@ import { innOpinions } from './features/journal/innIndex';
 import { getLocalArticle, JournalArticlePage, JournalPage } from './features/journal/JournalPage';
 import { FornakAssistant } from './features/chatbot/FornakAssistant';
 import { useScrollReveal } from './features/experience/useScrollReveal';
+import { SeriesPage } from './features/series/SeriesPage';
+import { getSeries } from './content/series';
 import type { Navigate } from './components/Link';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
@@ -28,6 +30,10 @@ function RouteView({ path, navigate }: { path: string; navigate: Navigate }) {
   if (path === '/pemikiran') return <ThoughtPage navigate={navigate} />;
   if (path === '/jurnal') return <JournalPage navigate={navigate} />;
   if (path === '/publikasi') return <PublicationsPage navigate={navigate} />;
+  if (path.startsWith('/publikasi/seri/')) {
+    const item = getSeries(path.slice('/publikasi/seri/'.length));
+    return item ? <SeriesPage key={item.slug} item={item} navigate={navigate} /> : <NotFound navigate={navigate} />;
+  }
   if (path === '/kegiatan') return <DocumentationPage navigate={navigate} />;
   if (path === '/galeri') return <GalleryPage />;
   if (path === '/kontak') return <ContactPage />;

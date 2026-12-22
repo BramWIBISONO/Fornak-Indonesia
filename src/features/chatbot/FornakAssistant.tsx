@@ -1,6 +1,7 @@
 import { ArrowUpRight, BookOpen, ChevronRight, MessageCircle, RefreshCw, Search, Send, X } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { organization } from '../../content/organization';
+import { series, seriesPath } from '../../content/series';
 import { publications } from '../../content/publications';
 import { localArticles } from '../journal/localArticles';
 import { innOpinions } from '../journal/innIndex';
@@ -14,7 +15,7 @@ type Line={role:'assistant'|'user';text:string;items?:Resource[]};
 const choices={mission:'Misi FORNAK',find:'Cari tulisan',books:'Publikasi',contact:'Hubungi admin'};
 const initial='Shalom. Apa yang ingin Anda temukan di FORNAK?';
 const shelf=publications.map(b=>({title:b.shortTitle,path:'/publikasi/'+b.slug,terms:[b.title,b.category,b.summary].join(' ')}));
-const catalog=[...shelf,...localArticles.map(a=>({title:a.title,path:'/jurnal/'+a.slug,terms:[a.author,a.category,a.summary].join(' ')})),...innOpinions.map(a=>({title:a.title,path:'/jurnal/opini/'+a.slug,terms:a.author}))];
+const catalog=[...shelf,...series.map(s=>({title:s.title,path:seriesPath(s),terms:[s.topic,s.author,s.summary].join(' ')})),...localArticles.map(a=>({title:a.title,path:'/jurnal/'+a.slug,terms:[a.author,a.category,a.summary].join(' ')})),...innOpinions.map(a=>({title:a.title,path:'/jurnal/opini/'+a.slug,terms:a.author}))];
 
 function search(text:string){
   const words=text.toLowerCase().split(/[\s,?!，。？]+/).filter(Boolean);

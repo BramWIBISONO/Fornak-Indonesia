@@ -14,7 +14,7 @@ export function PublicationShelf({ navigate }: { navigate: Navigate }) {
         <div className="mp-shelf__row">
           {publications.map((book) => (
             <article key={book.slug} className="mp-book">
-              <Link to={'/publikasi/' + book.slug} navigate={navigate} className="mp-book__cover">
+              <Link to={'/publikasi/' + book.slug} navigate={navigate} className={'mp-book__cover' + (book.coverHeightAt480 < 610 ? ' is-pendek' : '')}>
                 <img className="mp-book__page" src={book.firstPage} width={640} height={907} loading="lazy" alt="" />
                 <img className="mp-book__front" src={book.cover} srcSet={book.coverSrcSet} sizes="(max-width: 760px) 70vw, 340px" width={480} height={book.coverHeightAt480} loading="lazy" alt={book.shortTitle} />
               </Link>

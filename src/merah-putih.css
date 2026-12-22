@@ -610,3 +610,73 @@ section.report-feature.container{width:calc(100% - 2*var(--fn-gutter))!important
 /* clip, bukan hidden: hidden menjadikan bagian ini wadah gulir sendiri sehingga view() berhenti bekerja */
 .fn-hero,.fn-statement,.mp-event,.mp-event__pan{overflow:clip}
 @media(min-width:961px){.mp-event__pan{min-height:clamp(280px,22vw,460px)}}
+
+/* Seri slide: sampul bergeser ke samping, tinggi sama, lebar mengikuti bentuk aslinya */
+.mp-seri-lain{padding-block:clamp(72px,8vw,120px);overflow:clip}
+.mp-seri-lain--home{padding-top:0}
+.mp-seri-lain .mp-head p{max-width:40ch;margin:0;color:var(--fn-ink-2)}
+.mp-seri{--h:clamp(330px,33vw,500px);list-style:none;margin:0;padding:12px var(--tepi) 28px;display:flex;gap:clamp(20px,2.4vw,40px);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--tepi);scrollbar-width:thin;scrollbar-color:var(--fn-red) var(--fn-rule)}
+.mp-seri li{flex:none;width:calc(var(--h)*var(--rasio));scroll-snap-align:start}
+.mp-seri a{display:block;color:inherit;text-decoration:none}
+.mp-seri img{display:block;width:100%;height:var(--h);object-fit:cover;border-radius:14px;box-shadow:0 0 0 1px rgba(76,6,18,.1),0 26px 40px -26px rgba(76,6,18,.6);transition:transform .5s var(--fn-ease)}
+.mp-seri a:hover img{transform:translateY(-8px)}
+.mp-seri h3{margin:24px 0 8px;font-size:clamp(1.2rem,1.5vw,1.45rem);line-height:1.2}
+.mp-seri a:hover h3{color:var(--fn-red)}
+.mp-seri p{margin:0;color:var(--fn-ink-2)}
+
+/* Pemutar slide */
+.mp-putar{background:var(--fn-grad-red);color:#fff;padding-block:clamp(36px,4vw,64px) clamp(40px,4vw,64px);overflow:clip}
+.mp-putar h1{color:#fff;margin:18px 0 0;font-size:clamp(2.1rem,4.2vw,4rem);line-height:1.03}
+.mp-putar .fn-link{color:#fff;border-color:#fff}
+.mp-putar__head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:20px clamp(32px,6vw,96px);align-items:end}
+.mp-putar__head p{margin:0 0 10px;font-size:1.1rem;line-height:1.55}.mp-putar__head .mp-putar__by{margin:0;font-size:1rem;color:#ffe3e6}
+.mp-putar__track{--h:min(76dvh,calc(84vw/var(--rasio)),780px);position:relative;display:flex;align-items:center;gap:clamp(14px,2vw,32px);margin-top:clamp(28px,3vw,48px);padding:10px calc(50vw - var(--h)*var(--rasio)/2);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.mp-putar__track::-webkit-scrollbar{display:none}
+.mp-putar__track img{flex:none;width:calc(var(--h)*var(--rasio));height:var(--h);object-fit:cover;border-radius:12px;background:#4c0612;scroll-snap-align:center;opacity:.42;transform:scale(.93);transition:opacity .4s var(--fn-ease),transform .4s var(--fn-ease);cursor:pointer}
+.mp-putar__track img.is-on{opacity:1;transform:none;cursor:auto;box-shadow:0 40px 60px -34px rgba(20,1,5,.9)}
+.mp-putar__track:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+.mp-putar__bar{display:flex;align-items:center;gap:14px 20px;margin-top:22px}
+.mp-putar__bar p{margin:0;min-width:4.4em;text-align:center;font-variant-numeric:tabular-nums;font-size:1.1rem}
+.mp-putar__bar button{display:grid;place-items:center;width:52px;height:52px;border:0;border-radius:50%;background:#fff;color:var(--fn-red-deep);cursor:pointer;transition:background .2s}
+.mp-putar__bar button:hover{background:#fbe9ea}.mp-putar__bar button:disabled{background:rgba(255,255,255,.28);color:#fff;cursor:default}
+.mp-putar__bar button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.mp-putar__line{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.28);overflow:hidden}
+.mp-putar__line i{display:block;height:100%;background:#fff;transform-origin:0 50%;transition:transform .35s var(--fn-ease)}
+
+.mp-naskah{padding-block:clamp(64px,7vw,112px);scroll-margin-top:70px}
+.mp-naskah .fn-wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px clamp(32px,6vw,96px)}
+.mp-naskah header{align-self:start;position:sticky;top:110px}
+.mp-naskah h2{margin:0 0 14px;font-size:clamp(1.9rem,3vw,2.9rem);line-height:1.06}
+.mp-naskah__body{max-width:68ch;font-size:1.12rem;line-height:1.72;color:var(--fn-ink)}
+.mp-naskah__body>:first-child{margin-top:0}
+.mp-naskah__body p{margin:0 0 1.1em}
+.mp-naskah__body h3{margin:2.1em 0 .7em;font-size:clamp(1.4rem,2vw,1.8rem);line-height:1.18}
+.mp-naskah__body :is(ul,ol){margin:0 0 1.3em;padding-left:1.4em}.mp-naskah__body li{margin-bottom:.45em;padding-left:.3em}.mp-naskah__body li::marker{color:var(--fn-red);font-weight:700}
+.mp-naskah__body blockquote{margin:1.7em 0;padding:0;border:0;color:var(--fn-red-deep);font-size:clamp(1.35rem,2vw,1.75rem);font-weight:700;line-height:1.32;letter-spacing:-.02em}
+.mp-naskah__body blockquote p{margin:0}
+.mp-naskah+.mp-seri-lain{background:var(--fn-paper-2)}
+
+/* Rak empat buku; sampul 4:5 berdiri di garis bawah yang sama */
+.mp-shelf__row{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(32px,4.4vw,72px)}
+.mp-book__cover.is-pendek{margin-top:calc(100%*(680 - 600)/480)}
+.mp-book__cover.is-pendek img{aspect-ratio:480/600}
+.mp-book h3{font-size:clamp(1.25rem,1.55vw,1.6rem)}
+.related-reading-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1180px){.related-reading-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1100px){.mp-shelf__row{grid-template-columns:repeat(2,minmax(0,1fr));gap:72px clamp(40px,9vw,110px)}}
+@media(max-width:760px){
+  .mp-shelf__row{grid-template-columns:minmax(0,1fr);gap:64px}.mp-book__cover.is-pendek{margin-top:0}
+  .mp-seri{--h:min(85vw,400px)}
+  .mp-putar__head,.mp-naskah .fn-wrap{grid-template-columns:minmax(0,1fr)}.mp-naskah header{position:static}
+  .mp-putar__track{--h:min(72dvh,calc(84vw/var(--rasio)))}
+  .mp-putar__bar{flex-wrap:wrap}.mp-putar__line{order:-1;flex:1 0 100%}
+}
+@media(prefers-reduced-motion:reduce){.mp-putar__track img,.mp-putar__line i,.mp-seri img{transition:none}}
+/* Di laptop: judul, slide, dan tombol muat dalam satu layar */
+@media(min-width:761px){
+  .mp-putar{padding-block:26px 28px}
+  .mp-putar h1{margin-top:12px;font-size:clamp(1.8rem,2.7vw,2.7rem);max-width:22em}
+  .mp-putar__head p{margin-bottom:6px;font-size:1rem;line-height:1.5}
+  .mp-putar__track{--h:clamp(400px,calc(100dvh - 350px),820px);margin-top:16px}
+  .mp-putar__bar{margin-top:12px}.mp-putar__line{order:1} /* tautan di kiri supaya tidak tertutup tombol Tanya FORNAK */
+}

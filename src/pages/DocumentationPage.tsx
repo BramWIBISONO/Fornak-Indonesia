@@ -20,7 +20,7 @@ export function DocumentationPage({ navigate }: { navigate: Navigate }) {
         <p>{tr("Menurut laporan kegiatan 2023, sebanyak 185 hamba Tuhan dari 50+ gereja dan organisasi Kristen hadir bersama 2.500+ siswa SMP/SMA/SMK se-Jawa Tengah dan 200+ mahasiswa.")}</p>
         <Link to="/publikasi/silaturahmi-kebangsaan-jawa-tengah-2023" navigate={navigate} className="minimal-text-link">{tr("Baca laporan lengkap")} <ArrowRight aria-hidden="true" /></Link></div><img src={publications[2].cover} alt="Sampul laporan Silaturahmi Kebangsaan Jawa Tengah 2023" loading="lazy"/>
       </section>
-      <div className="container archive-photo"><figure><img src={sitePath("/assets/images/peserta-2023-1753.webp")} width="1753" height="680" alt="Peserta duduk bersama dalam dokumentasi kegiatan Jawa Tengah." /><figcaption>{tr("Dokumentasi dari laporan Silaturahmi Kebangsaan Umat Kristen se-Jawa Tengah 2023, halaman 4.")}</figcaption></figure></div><section className="documentation-feature section-space">
+      <div className="container archive-photo mp-wide"><figure><img src={sitePath("/assets/images/peserta-2023-1753.webp")} width="1753" height="680" alt="Peserta duduk bersama dalam dokumentasi kegiatan Jawa Tengah." /><figcaption>{tr("Dokumentasi dari laporan Silaturahmi Kebangsaan Umat Kristen se-Jawa Tengah 2023, halaman 4.")}</figcaption></figure></div><section className="documentation-feature section-space">
         <div className="container documentation-feature__grid">
           <figure>
             <img

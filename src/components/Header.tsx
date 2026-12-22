@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { ChevronDown, Menu, X } from 'lucide-react';
 import { LanguagePicker, tr } from '../features/language';
 import { SiteSearch } from '../features/discovery/SiteSearch';
 import { Link, type Navigate } from './Link';
@@ -89,7 +89,7 @@ export function Header({ path, navigate }: { path: string; navigate: Navigate })
                   aria-expanded={group === label}
                   onClick={() => setGroup(group === label ? '' : label)}
                 >
-                  {tr(label)} <span aria-hidden="true">⌄</span>
+                  {tr(label)} <ChevronDown size={15} aria-hidden="true" />
                 </button>
                 {group === label && (
                   <div className="fn-nav__pop">

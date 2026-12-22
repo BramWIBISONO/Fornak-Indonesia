@@ -36,18 +36,13 @@ function Words({ text, offset = 0 }: { text: string; offset?: number }) {
 
 const highlights = ['Kerajaan Surga', 'Pancasila, UUD 1945, dan Bhinneka Tunggal Ika', 'Kingdom of Heaven'];
 
-/** Menandai frasa kunci pada pernyataan organisasi (hanya jika frasa itu ada pada teks yang tampil). */
-function Highlighted({ text }: { text: string }) {
-  const pattern = new RegExp('(' + highlights.map((h) => h.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'g');
-  return (
-    <>
-      {text.split(pattern).map((part, i) =>
-        highlights.includes(part) ? <mark className="fn-hl" key={i}>{part}</mark> : part,
-      )}
-    </>
-  );
+/** Pernyataan organisasi: frasa kunci ditandai, tiap kata menyala saat pembaca menggulir. */
+function Statement({ text }: { text: string }) {
+  const pattern = new RegExp('(' + highlights.join('|') + ')', 'g');
+  let n = 0;
+  const words = (part: string) => part.split(/( )/).map((w) => w === ' ' || !w ? w : <span className="mp-word" style={{ '--n': n++ } as React.CSSProperties} key={n}>{w}</span>);
+  return <>{text.split(pattern).map((part, i) => highlights.includes(part) ? <mark className="fn-hl" key={i}>{words(part)}</mark> : <Fragment key={i}>{words(part)}</Fragment>)}</>;
 }
-
 
 export function HomePage({ navigate }: { navigate: Navigate }) {
   const [lead, ...rest] = localArticles.slice(0, 5);
@@ -87,7 +82,7 @@ export function HomePage({ navigate }: { navigate: Navigate }) {
         <div className="fn-wrap fn-statement__grid">
           <p className="fn-label">{tr("Tentang FORNAK")}</p>
           <div>
-            <p className="fn-statement__text"><Highlighted text={tr(organization.statement)} /></p>
+            <p className="fn-statement__text"><Statement text={tr(organization.statement)} /></p>
             <Link to="/tentang" navigate={navigate} className="fn-link">{tr("Kenali organisasi kami")} <ArrowRight size={17} aria-hidden="true" /></Link>
           </div>
         </div>
@@ -105,28 +100,22 @@ export function HomePage({ navigate }: { navigate: Navigate }) {
         </div>
       </section>
 
-      <section className="fn-impact" aria-labelledby="impact-title" data-reveal>
-        <div className="fn-wrap">
-          <header className="fn-impact__head">
-            <div>
-              <p className="fn-label">{tr("Jejak kerja 2023")}</p>
-              <h2 id="impact-title">
-                {tr("Silaturahmi Kebangsaan Umat Kristen se-Jawa Tengah").split(/(se-Jawa Tengah)/).map((part, i) => i === 1 ? <span className="mp-nowrap" key={i}>{part}</span> : part)}
-              </h2>
-            </div>
+      <section className="mp-event" aria-labelledby="impact-title">
+        <img
+          className="mp-event__photo"
+          src={sitePath("/assets/images/peserta-2023-merah-1753.webp")}
+          srcSet={[720, 1100, 1753].map((w) => sitePath(`/assets/images/peserta-2023-merah-${w}.webp`) + ` ${w}w`).join(", ")}
+          sizes="(max-width: 760px) 240vw, 125vw" width="1753" height="680" loading="lazy"
+          alt={tr("Peserta Silaturahmi Kebangsaan di Jawa Tengah")}
+        />
+        <div className="fn-wrap mp-event__body">
+          <header>
+            <h2 id="impact-title">
+              {tr("Silaturahmi Kebangsaan Umat Kristen se-Jawa Tengah").split(/(se-Jawa Tengah)/).map((part, i) => i === 1 ? <span className="mp-nowrap" key={i}>{part}</span> : part)}
+            </h2>
             <p>{tr("Digelar di Holy Stadium, Semarang, bersama Yayasan Terang Bangsa dan didukung Badan Pembinaan Ideologi Pancasila (BPIP).")}</p>
           </header>
-          <figure className="fn-impact__photo">
-            <img
-              src={sitePath("/assets/images/peserta-2023-merah-1753.webp")}
-              srcSet={[720, 1100, 1753].map((w) => sitePath(`/assets/images/peserta-2023-merah-${w}.webp`) + ` ${w}w`).join(", ")}
-              sizes="100vw" width="1753" height="680"
-              alt="Peserta duduk berderet dalam dokumentasi Silaturahmi Kebangsaan."
-              loading="lazy"
-            />
-            <figcaption>{tr("Silaturahmi Kebangsaan Umat Kristen se-Jawa Tengah · Laporan 2023")}</figcaption>
-          </figure>
-          <dl className="fn-impact__stats">
+          <dl className="mp-event__stats">
             {stats.map((s) => (
               <div key={s.value}>
                 <dt><ImpactNumber value={s.value} /></dt>
@@ -134,17 +123,17 @@ export function HomePage({ navigate }: { navigate: Navigate }) {
               </div>
             ))}
           </dl>
-          <p className="fn-impact__source">
-            <Link to="/publikasi/silaturahmi-kebangsaan-jawa-tengah-2023" navigate={navigate} className="fn-link">
-              {tr("Baca laporan kegiatan 2023 →")}
-            </Link>
-          </p>
+          <Link to="/publikasi/silaturahmi-kebangsaan-jawa-tengah-2023" navigate={navigate} className="fn-btn fn-btn--light">
+            {tr("Baca laporan kegiatan 2023 →").replace(' →', '')} <ArrowRight size={18} aria-hidden="true" />
+          </Link>
         </div>
       </section>
 
-      <section className="mp-quote" data-reveal>
-        <div className="fn-wrap mp-quote__grid">
-          <img src={sitePath('/assets/images/ketua-umum-728.webp')} width="716" height="1312" loading="lazy" alt={tr("Foto dari halaman sambutan Ketua Umum, laporan kegiatan 2023")} />
+      <section className="mp-chair" data-reveal>
+        <div className="fn-wrap mp-chair__grid">
+          <div className="mp-chair__photo">
+            <img src={sitePath('/assets/images/ketua-umum-728.webp')} width="716" height="1312" loading="lazy" alt={tr("Foto dari halaman sambutan Ketua Umum, laporan kegiatan 2023")} />
+          </div>
           <blockquote>
             <p>{tr("“Kami percaya tali silaturahmi yang terjalin ini lebih dari sekadar ikatan persaudaraan satu bangsa, tetapi juga satu iman, satu hati, dan satu tujuan.”")}</p>
             <footer><strong>Hanny Setiawan</strong>{tr("Ketua Umum FORNAK, sambutan laporan 2023")}</footer>
@@ -160,6 +149,7 @@ export function HomePage({ navigate }: { navigate: Navigate }) {
           </header>
           <div className="mp-journal__grid">
             <article className="mp-lead">
+              <img src={sitePath('/assets/images/kepala-kegiatan-900.webp')} width="900" height="903" loading="lazy" alt="" />
               <h3><Link to={'/jurnal/' + lead.slug} navigate={navigate}>{tr(lead.title)}</Link></h3>
               <p>{tr(lead.summary)}</p>
               <p className="mp-meta">{lead.author}, {lead.readingTime} {tr("menit baca")}</p>

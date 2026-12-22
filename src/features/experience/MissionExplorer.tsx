@@ -6,24 +6,22 @@ import { sitePath } from '../../content/sitePath';
 export function MissionExplorer() {
   const id = useId();
   return (
-    <section className="fn-vision" aria-labelledby={id + '-title'} data-reveal>
-      <div className="fn-wrap">
-        <header className="fn-vision__head">
-          <h2 id={id + '-title'}>{tr("Visi & misi")}</h2>
-        </header>
-        <blockquote className="fn-vision__quote">
-          <p>{tr(organization.vision + '.')}</p>
-          <footer>{tr("Visi FORNAK")}</footer>
-        </blockquote>
-        <ol className="fn-vision__missions">
+    <section className="mp-vision" aria-labelledby={id + '-title'}>
+      <div className="mp-vision__text">
+        <h2 id={id + '-title'}>{tr(organization.vision + '.')}</h2>
+        <ol>
           {organization.missions.map((m) => (
             <li key={m.number}>
-              <img src={sitePath(`/assets/images/misi-${m.title.toLowerCase()}-880.webp`)} width="880" height="727" loading="lazy" alt="" />
               <h3>{tr(m.title)}</h3>
               <p>{tr(m.title + ' ' + m.text + '.')}</p>
             </li>
           ))}
         </ol>
+      </div>
+      <div className="mp-chain" aria-hidden="true">
+        {organization.missions.map((m) => (
+          <img key={m.number} src={sitePath(`/assets/images/misi-${m.title.toLowerCase()}-880.webp`)} width="880" height="727" loading="lazy" alt="" />
+        ))}
       </div>
     </section>
   );

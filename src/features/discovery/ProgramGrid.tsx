@@ -30,7 +30,10 @@ export function ProgramGrid() {
           {[publications[1], publications[0]].map((p) => <img key={p.slug} src={p.cover} width="480" height={p.coverHeightAt480} loading="lazy" alt="" />)}
         </div>
       </li>
-      <li className="is-deep">{text(4, 'Jejaring kelembagaan')}</li>
+      <li className="is-photo is-crowd">
+        <img {...image('peserta-2023-merah', [720, 1100])} sizes="(max-width: 760px) 100vw, 560px" width="1100" height="427" loading="lazy" alt="" />
+        {text(4, 'Jejaring kelembagaan')}
+      </li>
       <li className="is-tall is-photo">
         <img {...image('merah-putih-sungai', [600, 900])} sizes="(max-width: 760px) 100vw, 420px" width="900" height="1347" loading="lazy" alt="" />
         {text(5, 'Pancasila')}

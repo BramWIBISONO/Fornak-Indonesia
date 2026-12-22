@@ -3,14 +3,17 @@ import { sitePath } from '../../content/sitePath';
 
 const vertex = 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
 // Kain diam di tiang (kiri) dan makin bebas ke ujung; cahaya mengikuti kemiringan lipatan.
-const fragment = `precision highp float;uniform sampler2D t;uniform float s,k;varying vec2 v;
+const fragment = `precision highp float;uniform sampler2D t;uniform float s,k;uniform vec3 g;varying vec2 v;
 void main(){
   float d=clamp((v.x-.02)/.94,0.,1.);
   float a=smoothstep(0.,.4,d)*(.3+.7*d)*k;
   float p=v.x*8.5-s*1.9+v.y*1.3, q=v.x*14.-s*2.8-v.y*2.2;
   vec2 o=vec2(cos(p)*.005,(sin(p)*.7+sin(q)*.3)*.016)*a;
+  vec2 r=(v-g.xy)*vec2(1.575,1.);
+  float b=exp(-dot(r,r)*22.)*g.z*smoothstep(0.,.25,d);
+  o=o*(1.+.45*g.z)-r*b*.24;
   vec4 c=texture2D(t,v+o);
-  float l=1.+(cos(p)*.10+cos(q)*.045)*a;
+  float l=1.+(cos(p)*.10+cos(q)*.045)*a-(r.x+r.y)*b*1.5;
   gl_FragColor=vec4(min(c.rgb*l,vec3(c.a)),c.a);
 }`;
 
@@ -25,19 +28,32 @@ export function WavingFlag() {
     const gl = el.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'low-power' });
     if (!gl) return;
     let frame = 0, visible = true, ready = false, alive = true, clock = 0, last = 0;
-    let sLoc: WebGLUniformLocation | null = null, kLoc: WebGLUniformLocation | null = null;
+    let sLoc: WebGLUniformLocation | null = null, kLoc: WebGLUniformLocation | null = null, gLoc: WebGLUniformLocation | null = null;
+    const hand = { x: .5, y: .5, power: 0 };
 
     const draw = (now: number) => {
       frame = 0;
       if (!alive || !visible || document.hidden) { last = 0; return; }
-      clock += last ? Math.min(now - last, 60) / 1000 : 0;
+      const step = last ? Math.min(now - last, 60) / 1000 : 0;
+      clock += step * (1 + hand.power * .6);
+      hand.power *= Math.exp(-step * 1.8);
       last = now;
+      gl.uniform3f(gLoc, hand.x, hand.y, hand.power);
       gl.uniform1f(sLoc, clock);
       gl.uniform1f(kLoc, Math.min(1, clock / 1.6));
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       frame = requestAnimationFrame(draw);
     };
     const wake = () => { if (ready && !frame) frame = requestAnimationFrame(draw); };
+    // Kursor yang melintas mendorong kain, lalu kain tenang kembali.
+    const stage = el.closest<HTMLElement>('.fn-hero');
+    const push = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return;
+      const box = el.getBoundingClientRect(), x = (e.clientX - box.left) / box.width, y = (e.clientY - box.top) / box.height;
+      if (x > -.1 && x < 1.1 && y > -.1 && y < 1.1) hand.power = Math.min(1, hand.power + Math.hypot(x - hand.x, y - hand.y) * 1.6);
+      hand.x = x; hand.y = y;
+    };
+    stage?.addEventListener('pointermove', push, { passive: true });
     const watch = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; wake(); });
     const lost = (e: Event) => { e.preventDefault(); alive = false; el.classList.remove('is-on'); img.style.visibility = ''; };
 
@@ -61,7 +77,7 @@ export function WavingFlag() {
       gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
       for (const [name, value] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, name, value);
-      sLoc = gl.getUniformLocation(program, 's'); kLoc = gl.getUniformLocation(program, 'k');
+      sLoc = gl.getUniformLocation(program, 's'); kLoc = gl.getUniformLocation(program, 'k'); gLoc = gl.getUniformLocation(program, 'g');
       gl.uniform1f(sLoc, 0); gl.uniform1f(kLoc, 0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       ready = true;
@@ -73,7 +89,7 @@ export function WavingFlag() {
     el.addEventListener('webglcontextlost', lost);
     return () => {
       alive = false; cancelAnimationFrame(frame); watch.disconnect(); img.style.visibility = '';
-      document.removeEventListener('visibilitychange', wake); el.removeEventListener('webglcontextlost', lost);
+      document.removeEventListener('visibilitychange', wake); stage?.removeEventListener('pointermove', push); el.removeEventListener('webglcontextlost', lost);
       el.classList.remove('is-on');
     };
   }, []);

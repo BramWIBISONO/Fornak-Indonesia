@@ -15,8 +15,9 @@ const programs: { name: string; photo?: Photo }[] = [
   { name: 'Pancasila', photo: { name: 'merah-putih-sungai', widths: [600, 900], width: 900, height: 1347 } },
 ];
 
-export function ProgramExplorer() {
-  const [active, setActive] = useState(0);
+export function ProgramExplorer({ title, titleId }: { title: string; titleId?: string }) {
+  const [[active, before], setShown] = useState([0, 0]);
+  const setActive = (next: number) => setShown((now) => (now[0] === next ? now : [next, now[0]]));
   const id = useId();
   const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     const last = programs.length - 1;
@@ -32,6 +33,8 @@ export function ProgramExplorer() {
 
   return (
     <div className="mp-prog">
+      <div className="mp-prog__side">
+      <h2 id={titleId}>{title}</h2>
       <div className="mp-prog__tabs" role="tablist" aria-orientation="vertical" aria-label={tr('Pilih program')}>
         {programs.map(({ name }, i) => (
           <button
@@ -42,9 +45,10 @@ export function ProgramExplorer() {
           >{tr(name)}</button>
         ))}
       </div>
+      </div>
       <div className="mp-prog__panel" id={id + '-panel'} role="tabpanel" tabIndex={0} aria-labelledby={id + '-tab-' + active}>
         {programs.map(({ name, photo }, i) => (
-          <div key={name} className={'mp-prog__art' + (i === active ? ' is-on' : '')} aria-hidden="true">
+          <div key={name} className={'mp-prog__art' + (i === active ? ' is-on' : i === before ? ' was-on' : '')} aria-hidden="true">
             {photo
               ? <img className={'is-' + photo.name} src={sitePath(`/assets/images/${photo.name}-${photo.widths.at(-1)}.webp`)} srcSet={photo.widths.map((w) => sitePath(`/assets/images/${photo.name}-${w}.webp`) + ` ${w}w`).join(', ')} sizes="(max-width: 960px) 160vw, 900px" width={photo.width} height={photo.height} loading="lazy" alt="" />
               : [publications[1], publications[0]].map((p) => <img className="is-book" key={p.slug} src={p.cover} width="480" height={p.coverHeightAt480} loading="lazy" alt="" />)}

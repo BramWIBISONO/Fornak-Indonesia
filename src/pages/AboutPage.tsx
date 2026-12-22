@@ -56,14 +56,8 @@ export function AboutPage({ navigate }: { navigate: Navigate }) {
 
       <MissionExplorer />
 
-      <section className="fn-section">
-        <div className="fn-wrap">
-          <header className="fn-sechead">
-            <p className="fn-label">{tr("Program kerja")}</p>
-            <h2>{tr("Enam ruang kerja FORNAK.")}</h2>
-          </header>
-          <ProgramExplorer />
-        </div>
+      <section className="mp-program" aria-labelledby="program-title">
+        <ProgramExplorer title={tr("Enam ruang kerja FORNAK.")} titleId="program-title" />
       </section>
 
       <section className="fn-timeline">

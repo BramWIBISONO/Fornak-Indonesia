@@ -10,13 +10,13 @@ export function Footer({ navigate }: { navigate: Navigate }) {
         <p className="fn-footer__motto">
           {tr("Bagi Tuhan,")} <em>{tr("bagi Indonesia.")}</em>
         </p>
+      </div>
+
+      <div className="fn-wrap fn-footer__cols">
         <div className="fn-footer__id">
           <Wordmark inverse />
           <p>{tr(organization.statement)}</p>
         </div>
-      </div>
-
-      <div className="fn-wrap fn-footer__cols">
         <div>
           <h2>{tr("Organisasi")}</h2>
           <Link to="/tentang" navigate={navigate}>{tr("Tentang FORNAK")}</Link>

@@ -12,6 +12,8 @@ export type Publication = {
   cover: string;
   coverHeightAt480: number;
   coverSrcSet: string;
+  /** Halaman pertama setelah sampul, terlihat saat sampul dibuka. */
+  firstPage: string;
   summary: string;
   highlights: string[];
   verificationNote?: string;
@@ -28,6 +30,7 @@ export const publications: Publication[] = [
     pages: 8,
     fileSize: '468 KB',
     pdf: sitePath('/assets/documents/posisi-teologis-habakuk.pdf'),
+    firstPage: sitePath('/assets/images/isi-posisi-teologis-habakuk.webp'),
     coverHeightAt480: 622,
     cover: sitePath('/assets/images/sampul-posisi-teologis-habakuk-900.jpg'),
     coverSrcSet:
@@ -53,6 +56,7 @@ export const publications: Publication[] = [
     pages: 8,
     fileSize: '237 KB',
     pdf: sitePath('/assets/documents/gereja-di-persimpangan-kekuasaan.pdf'),
+    firstPage: sitePath('/assets/images/isi-gereja-di-persimpangan-kekuasaan.webp'),
     coverHeightAt480: 679,
     cover: sitePath('/assets/images/sampul-digital-bonhoeffer.svg'),
     coverSrcSet:
@@ -77,6 +81,7 @@ export const publications: Publication[] = [
     pages: 8,
     fileSize: '1,9 MB',
     pdf: sitePath('/assets/documents/silaturahmi-kebangsaan-jawa-tengah-2023.pdf'),
+    firstPage: sitePath('/assets/images/isi-silaturahmi-kebangsaan-jawa-tengah-2023.webp'),
     coverHeightAt480: 679,
     cover: sitePath('/assets/images/sampul-silaturahmi-kebangsaan-jawa-tengah-2023-900.jpg'),
     coverSrcSet: [sitePath('/assets/images/sampul-silaturahmi-kebangsaan-jawa-tengah-2023-480.jpg 480w'), sitePath('/assets/images/sampul-silaturahmi-kebangsaan-jawa-tengah-2023-900.jpg 900w')].join(", "),

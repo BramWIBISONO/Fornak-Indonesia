@@ -15,7 +15,8 @@ export function PublicationShelf({ navigate }: { navigate: Navigate }) {
           {publications.map((book) => (
             <article key={book.slug} className="mp-book">
               <Link to={'/publikasi/' + book.slug} navigate={navigate} className="mp-book__cover">
-                <img src={book.cover} srcSet={book.coverSrcSet} sizes="(max-width: 760px) 70vw, 340px" width={480} height={book.coverHeightAt480} loading="lazy" alt={book.shortTitle} />
+                <img className="mp-book__page" src={book.firstPage} width={640} height={907} loading="lazy" alt="" />
+                <img className="mp-book__front" src={book.cover} srcSet={book.coverSrcSet} sizes="(max-width: 760px) 70vw, 340px" width={480} height={book.coverHeightAt480} loading="lazy" alt={book.shortTitle} />
               </Link>
               <h3><Link to={'/publikasi/' + book.slug} navigate={navigate}>{book.shortTitle}</Link></h3>
               <p>{book.author ? book.author + ', ' : ''}{book.pages} {tr('halaman')}</p>

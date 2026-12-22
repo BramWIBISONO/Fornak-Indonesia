@@ -82,7 +82,7 @@ export function HomePage({ navigate }: { navigate: Navigate }) {
         <div className="fn-wrap fn-statement__grid">
           <p className="fn-label">{tr("Tentang FORNAK")}</p>
           <div>
-            <p className="fn-statement__text"><Statement text={tr(organization.statement)} /></p>
+            <p className="fn-statement__text mp-lit"><Statement text={tr(organization.statement)} /></p>
             <Link to="/tentang" navigate={navigate} className="fn-link">{tr("Kenali organisasi kami")} <ArrowRight size={17} aria-hidden="true" /></Link>
           </div>
         </div>
@@ -90,32 +90,31 @@ export function HomePage({ navigate }: { navigate: Navigate }) {
 
       <MissionExplorer />
 
-      <section id="program-kerja" className="fn-section" aria-labelledby="program-title" data-reveal>
-        <div className="fn-wrap">
-          <header className="fn-sechead">
-            <p className="fn-label">{tr("Program")}</p>
-            <h2 id="program-title">{tr("Program kerja FORNAK.")}</h2>
-          </header>
-          <ProgramExplorer />
-        </div>
+      <section id="program-kerja" className="mp-program" aria-labelledby="program-title">
+        <ProgramExplorer title={tr("Program kerja FORNAK.")} titleId="program-title" />
       </section>
 
       <section className="mp-event" aria-labelledby="impact-title">
-        <div className="fn-wrap">
+        <div className="fn-wrap mp-event__head">
           <header>
             <h2 id="impact-title">
               {tr("Silaturahmi Kebangsaan Umat Kristen se-Jawa Tengah").split(/(se-Jawa Tengah)/).map((part, i) => i === 1 ? <span className="mp-nowrap" key={i}>{part}</span> : part)}
             </h2>
             <p>{tr("Digelar di Holy Stadium, Semarang, bersama Yayasan Terang Bangsa dan didukung Badan Pembinaan Ideologi Pancasila (BPIP).")}</p>
+            <Link to="/publikasi/silaturahmi-kebangsaan-jawa-tengah-2023" navigate={navigate} className="fn-btn fn-btn--light">
+              {tr("Baca laporan kegiatan 2023 →").replace(' →', '')} <ArrowRight size={18} aria-hidden="true" />
+            </Link>
           </header>
         </div>
+        <div className="mp-event__pan">
         <img
           className="mp-event__photo"
           src={sitePath("/assets/images/peserta-2023-merah-1753.webp")}
           srcSet={[720, 1100, 1753].map((w) => sitePath(`/assets/images/peserta-2023-merah-${w}.webp`) + ` ${w}w`).join(", ")}
-          sizes="(max-width: 760px) 200vw, 100vw" width="1753" height="680" loading="lazy"
+          sizes="(max-width: 760px) 260vw, 136vw" width="1753" height="680" loading="lazy"
           alt={tr("Peserta Silaturahmi Kebangsaan di Jawa Tengah")}
         />
+        </div>
         <div className="fn-wrap">
           <dl className="mp-event__stats">
             {stats.map((s) => (
@@ -125,9 +124,6 @@ export function HomePage({ navigate }: { navigate: Navigate }) {
               </div>
             ))}
           </dl>
-          <Link to="/publikasi/silaturahmi-kebangsaan-jawa-tengah-2023" navigate={navigate} className="fn-btn fn-btn--light">
-            {tr("Baca laporan kegiatan 2023 →").replace(' →', '')} <ArrowRight size={18} aria-hidden="true" />
-          </Link>
         </div>
       </section>
 
@@ -137,7 +133,7 @@ export function HomePage({ navigate }: { navigate: Navigate }) {
             <img src={sitePath('/assets/images/ketua-umum-728.webp')} width="716" height="1312" loading="lazy" alt={tr("Foto dari halaman sambutan Ketua Umum, laporan kegiatan 2023")} />
           </div>
           <blockquote>
-            <p>{tr("“Kami percaya tali silaturahmi yang terjalin ini lebih dari sekadar ikatan persaudaraan satu bangsa, tetapi juga satu iman, satu hati, dan satu tujuan.”")}</p>
+            <p className="mp-lit"><Statement text={tr("“Kami percaya tali silaturahmi yang terjalin ini lebih dari sekadar ikatan persaudaraan satu bangsa, tetapi juga satu iman, satu hati, dan satu tujuan.”")} /></p>
             <footer><strong>Hanny Setiawan</strong>{tr("Ketua Umum FORNAK, sambutan laporan 2023")}</footer>
           </blockquote>
         </div>

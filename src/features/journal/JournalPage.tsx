@@ -1,11 +1,10 @@
 import { sitePath } from '../../content/sitePath';
-import { ArrowUpRight, Clock3 } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { tr, useLocale } from '../language';
 import { useEffect, useRef, useMemo, useState, type MouseEvent } from 'react';
 import { innOpinions, innOpinionSource } from './innIndex';
 import { getLocalArticle, localArticles } from './localArticles';
 import type { LocalArticle } from './types';
-import { EditorialCover } from './EditorialCover';
 import { PageHero } from '../../components/ui';
 import './journal.css';
 
@@ -39,34 +38,59 @@ function InternalLink({
   return <a href={sitePath(to)} onClick={onClick} className={className}>{children}</a>;
 }
 
+/** Foto untuk tulisan yang punya gambar sendiri; tulisan lain tampil sebagai petak bermotif. */
+const photos: Record<string, { name: string; widths: number[]; width: number; height: number }> = {
+  'indonesia-memanggil-tiga-pilar-bangsa': { name: 'merah-putih-sungai', widths: [600, 900], width: 900, height: 1347 },
+  'indonesia-di-dalam-tangan-tuhan': { name: 'doa-bersama', widths: [600, 880, 1320], width: 1320, height: 564 },
+  'bangsa-yang-dahulu-menerima-kini-mengutus': { name: 'kepala-kegiatan', widths: [560, 900], width: 900, height: 903 },
+};
+const [lead, ...rest] = localArticles;
+const essays = [...rest.filter((a) => photos[a.slug]), ...rest.filter((a) => !photos[a.slug])];
+
+function EssayPhoto({ slug, sizes, eager }: { slug: string; sizes: string; eager?: boolean }) {
+  const p = photos[slug];
+  if (!p) return null;
+  const src = (w: number) => sitePath(`/assets/images/${p.name}-${w}.webp`);
+  return <img className={'jr-photo is-' + p.name} src={src(p.widths[p.widths.length - 1])} srcSet={p.widths.map((w) => `${src(w)} ${w}w`).join(', ')} sizes={sizes} width={p.width} height={p.height} loading={eager ? 'eager' : 'lazy'} alt="" />;
+}
+
+const PAGE = 24;
+const years = Array.from(new Set(innOpinions.map((a) => a.date.slice(0, 4)))).sort().reverse();
+
 export function JournalPage({ navigate }: { navigate: Navigate }) {
-  const locale=useLocale();
-  const [query, setQuery] = useState('');
-  const [year, setYear] = useState('Semua tahun');
-  const [topic, setTopic] = useState(() => new URLSearchParams(location.search).get('topik') || '');
-  const [term, setTerm] = useState(() => new URLSearchParams(location.search).get('q') || '');
+  const locale = useLocale();
+  const [query, setQuery] = useState(() => new URLSearchParams(location.search).get('q') || '');
+  const [year, setYear] = useState('');
   const [order, setOrder] = useState('new');
-  useEffect(()=>{
-    const url=new URL(location.href);
-    for(const [key,value] of [['q',term],['topik',topic]]) {if(value)url.searchParams.set(key,value);else url.searchParams.delete(key)}
-    history.replaceState(history.state,'',url);
-  },[term,topic]);
-  const articles = localArticles.filter(a => (!topic || a.category === topic) && [a.title,tr(a.title),a.author,a.category,tr(a.category),a.summary,tr(a.summary),a.subtitle].join(' ').toLowerCase().includes(term.trim().toLowerCase()));
-  const [visible, setVisible] = useState(18);
+  const [visible, setVisible] = useState(PAGE);
 
-  const years = useMemo(
-    () => ['Semua tahun', ...Array.from(new Set(innOpinions.map((item) => item.date.slice(0, 4))))],
-    [],
-  );
+  useEffect(() => {
+    const url = new URL(location.href);
+    if (query) url.searchParams.set('q', query); else url.searchParams.delete('q');
+    history.replaceState(history.state, '', url);
+  }, [query]);
 
-  const filtered = useMemo(() => {
-    const normalized = query.trim().toLocaleLowerCase('id-ID');
-    return innOpinions.filter((article) => {
-      const matchesYear = year === 'Semua tahun' || article.date.startsWith(year);
-      const matchesQuery = !normalized || `${article.title} ${tr(article.title)} ${article.author}`.toLocaleLowerCase('id-ID').includes(normalized);
-      return matchesYear && matchesQuery;
-    }).sort((a,b) => order === 'title' ? tr(a.title).localeCompare(tr(b.title),locale) : order === 'old' ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date));
-  }, [query, year, order,locale]);
+  const matching = useMemo(() => {
+    const term = query.trim().toLocaleLowerCase('id-ID');
+    return innOpinions.filter((a) => !term || `${a.title} ${tr(a.title)} ${a.author}`.toLocaleLowerCase('id-ID').includes(term));
+  }, [query, locale]);
+  const filtered = useMemo(() => matching
+    .filter((a) => !year || a.date.startsWith(year))
+    .sort((a, b) => order === 'title' ? tr(a.title).localeCompare(tr(b.title), locale) : order === 'old' ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date)),
+  [matching, year, order, locale]);
+
+  // Urutan judul tampil sebagai satu daftar; urutan tanggal dikelompokkan per tahun.
+  const groups = useMemo(() => {
+    const out: { year: string; items: typeof filtered }[] = [];
+    for (const a of filtered.slice(0, visible)) {
+      const y = order === 'title' ? '' : a.date.slice(0, 4);
+      if (out[out.length - 1]?.year !== y) out.push({ year: y, items: [] });
+      out[out.length - 1].items.push(a);
+    }
+    return out;
+  }, [filtered, visible, order]);
+  const dayMonth = (value: string) => new Intl.DateTimeFormat(document.documentElement.lang, order === 'title' ? { day: 'numeric', month: 'short', year: 'numeric' } : { day: 'numeric', month: 'short' }).format(new Date(value + 'T00:00:00'));
+  const meta = (a: LocalArticle) => [a.author, a.date && formatDate(a.date), `${a.readingTime} ${tr('menit baca')}`.replace(/ /g, '\u00a0')].filter(Boolean).join('\u00a0· ');
 
   return (
     <div className="journal-page">
@@ -81,30 +105,28 @@ export function JournalPage({ navigate }: { navigate: Navigate }) {
         </div>
       </PageHero>
 
-      <section id="naskah-pilihan" className="journal-featured" data-reveal>
-        <div className="journal-shell">
-          <div className="journal-section-heading">
-            <p className="minimal-kicker">{tr("Naskah pilihan")}</p>
-            <h2>{tr("Tulisan pilihan")}</h2>
-          </div>
-          <div className="journal-filters"><label>{tr("Cari naskah")}<input type="search" value={term} onChange={e => setTerm(e.target.value)} placeholder={tr("Judul atau penulis")} /></label><label>{tr("Topik")}<select aria-label={tr("Topik")} value={topic} onChange={e => setTopic(e.target.value)}><option value="">{tr("Semua topik")}</option>{Array.from(new Set(localArticles.map(a => a.category))).map(c => <option key={c} value={c}>{tr(c)}</option>)}</select></label></div>
-          <p role="status">{articles.length ? articles.length+' '+tr('tulisan') : tr('Tidak ada tulisan yang cocok.')}</p><div className="journal-featured__grid">
-            {articles.map((article, index) => (
-              <article key={article.slug} className={index === 0 ? 'journal-card journal-card--lead' : 'journal-card'}>
-                <EditorialCover category={article.category} title={article.title}/><div className="journal-card__meta">
-                  <span>{tr(article.category)}</span>
-                  <span>{article.readingTime} {tr("menit baca")}</span>
-                </div>
-                <h3>
-                  <InternalLink to={`/jurnal/${article.slug}`} navigate={navigate}>
-                    {tr(article.title)}
-                  </InternalLink>
-                </h3>
-                {article.subtitle && <p className="journal-card__subtitle">{tr(article.subtitle)}</p>}
-                <p>{tr(article.summary)}</p>
-                <div className="journal-card__footer">
-                  <span>{article.author} · {formatDate(article.date)}</span>
-                  <InternalLink to={`/jurnal/${article.slug}`} navigate={navigate}>{tr("Baca naskah")}</InternalLink>
+      <section id="naskah-pilihan" className="jr-essays" aria-labelledby="jr-essays-title">
+        <div className="fn-wrap">
+          <h2 id="jr-essays-title">{tr("Tulisan pilihan")}</h2>
+          <article className="jr-lead">
+            <div className="jr-lead__copy">
+              <p className="jr-topic">{tr(lead.category)}</p>
+              <h3><InternalLink to={`/jurnal/${lead.slug}`} navigate={navigate}>{tr(lead.title)}</InternalLink></h3>
+              {lead.subtitle && <p className="jr-lead__deck">{tr(lead.subtitle)}</p>}
+              <p>{tr(lead.summary)}</p>
+              <p className="jr-meta">{meta(lead)}</p>
+            </div>
+            <EssayPhoto slug={lead.slug} sizes="(max-width: 760px) 100vw, 560px" eager />
+          </article>
+          <div className="jr-grid">
+            {essays.map((a) => (
+              <article key={a.slug} className={photos[a.slug] ? 'jr-card has-photo' : 'jr-card'}>
+                {photos[a.slug] && <div className="jr-card__art"><EssayPhoto slug={a.slug} sizes="(max-width: 760px) 100vw, 640px" /></div>}
+                <div className="jr-card__copy">
+                  <p className="jr-topic">{tr(a.category)}</p>
+                  <h3><InternalLink to={`/jurnal/${a.slug}`} navigate={navigate}>{tr(a.title)}</InternalLink></h3>
+                  <p>{tr(a.summary)}</p>
+                  <p className="jr-meta">{meta(a)}</p>
                 </div>
               </article>
             ))}
@@ -112,49 +134,51 @@ export function JournalPage({ navigate }: { navigate: Navigate }) {
         </div>
       </section>
 
-      <section id="indeks-opini" className="journal-index" data-reveal>
-        <div className="journal-shell">
-          <div className="journal-index__header">
-            <div>
-              <p className="minimal-kicker">{tr("Indeks Opini")}</p>
-              <h2>{tr("Opini INN Indonesia")}</h2>
-              <p>{tr("Baca seluruh naskah opini di sini, dengan kredit penulis dan tautan ke sumber asli.")}</p>
-            </div>
-            <a href={innOpinionSource} target="_blank" rel="noreferrer" className="journal-source-link">{tr("Buka kanal sumber")}</a>
-          </div>
-
-          <div className="journal-tools" role="search">
-            <label>
-              <span>{tr("Cari judul atau penulis")}</span>
-              <input
-                type="search"
-                value={query}
-                onChange={(event) => { setQuery(event.target.value); setVisible(18); }}
-                placeholder={tr("Contoh: demokrasi, gereja, Hanny")}
-              />
+      <section id="indeks-opini" className="jr-archive" aria-labelledby="jr-archive-title">
+        <div className="fn-wrap jr-archive__grid">
+          <div className="jr-panel" role="search">
+            <h2 id="jr-archive-title">{tr("Opini INN Indonesia")}</h2>
+            <p>{tr("Baca seluruh naskah opini di sini, dengan kredit penulis dan tautan ke sumber asli.")}</p>
+            <label>{tr("Cari judul atau penulis")}
+              <input type="search" value={query} onChange={(e) => { setQuery(e.target.value); setVisible(PAGE); }} placeholder={tr("Contoh: demokrasi, gereja, Hanny")} />
             </label>
-            <label>
-              <span>{tr("Tahun terbit")}</span>
-              <select value={year} onChange={(event) => { setYear(event.target.value); setVisible(18); }}>
-                {years.map((item) => <option key={item} value={item}>{tr(item)}</option>)}
+            <div className="jr-years" role="group" aria-label={tr("Tahun terbit")}>
+              {['', ...years].map((y) => (
+                <button type="button" key={y} aria-pressed={year === y} onClick={() => { setYear(y); setVisible(PAGE); }}>
+                  {y || tr('Semua tahun')} <small>{y ? matching.filter((a) => a.date.startsWith(y)).length : matching.length}</small>
+                </button>
+              ))}
+            </div>
+            <label>{tr("Urutkan")}
+              <select value={order} onChange={(e) => { setOrder(e.target.value); setVisible(PAGE); }}>
+                <option value="new">{tr("Terbaru")}</option><option value="old">{tr("Terlama")}</option><option value="title">{tr("Judul A–Z")}</option>
               </select>
             </label>
-            <label><span>{tr("Urutkan")}</span><select value={order} onChange={e => {setOrder(e.target.value);setVisible(18);}}><option value="new">{tr("Terbaru")}</option><option value="old">{tr("Terlama")}</option><option value="title">{tr("Judul A–Z")}</option></select></label><p role="status">{filtered.length} {tr("artikel ditemukan")}</p>
+            <a href={innOpinionSource} target="_blank" rel="noreferrer" className="fn-link">{tr("Buka kanal sumber")} <ArrowUpRight size={17} aria-hidden="true" /></a>
           </div>
 
-          {!filtered.length && <p role="status">{tr("Tidak ada tulisan yang cocok.")}</p>}<div className="journal-list">
-            {filtered.slice(0, visible).map((article) => (
-              <article key={article.slug} className="journal-list__item">
-                <div className="opinion-date"><time dateTime={article.date}>{formatDate(article.date)}</time><span><Clock3 size={13}/>{article.minutes} {tr('menit baca')}</span></div>
-                <h3><InternalLink to={'/jurnal/opini/'+article.slug} navigate={navigate}>{tr(article.title)}</InternalLink></h3>
-                <div className="opinion-credit"><span>{article.author}</span><ArrowUpRight aria-hidden="true" size={18}/></div>
-              </article>
+          <div className="jr-list">
+            <p role="status" className="jr-count">{filtered.length ? `${filtered.length} ${tr('artikel ditemukan')}` : tr('Tidak ada tulisan yang cocok.')}</p>
+            {groups.map((g) => (
+              <section key={g.year} aria-label={g.year || tr('Judul A–Z')}>
+                {g.year && <h3 className="jr-year">{g.year}</h3>}
+                <ol>
+                  {g.items.map((a) => (
+                    <li key={a.slug}>
+                      <time dateTime={a.date}>{dayMonth(a.date)}</time>
+                      <div>
+                        <InternalLink to={'/jurnal/opini/' + a.slug} navigate={navigate}>{tr(a.title)}</InternalLink>
+                        <span>{a.author} · {a.minutes} {tr('menit baca')}</span>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </section>
             ))}
+            {visible < filtered.length && (
+              <button type="button" className="fn-btn" onClick={() => setVisible((n) => n + PAGE)}>{tr("Muat artikel berikutnya")} ({filtered.length - visible})</button>
+            )}
           </div>
-
-          {visible < filtered.length && (
-            <button type="button" className="journal-load" onClick={() => setVisible((count) => count + 18)}>{tr("Muat artikel berikutnya")}</button>
-          )}
         </div>
       </section>
     </div>
@@ -195,6 +219,7 @@ export function JournalArticlePage({ article, navigate }: { article: LocalArticl
             <span>{article.readingTime} {tr("menit baca")}</span>
             {locale!==originalLanguage && <button className="original-toggle" aria-pressed={showOriginal} onClick={()=>setShowOriginal(!showOriginal)}>{tr(showOriginal?'Terjemahan artikel':'Naskah asli')}</button>}
           </div>
+          {photos[article.slug] && <div className={'jr-cover is-' + photos[article.slug].name}><EssayPhoto slug={article.slug} sizes="(max-width: 1320px) 100vw, 1240px" eager /></div>}
         </div>
       </header>
       <div className="article-shell article-layout">

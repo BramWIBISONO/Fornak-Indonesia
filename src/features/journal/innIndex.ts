@@ -98,8 +98,9 @@ const rows: [string, string, string, string, number][] = [
   ['Melihat Amerika dari Kacamata Indonesia', 'melihat-amerika-dari-kacamata-indonesia', 'Rosi Dwi Jayani', '2022-03-30', 5],
 ];
 
+// Naskah berkredit "Admin" di sumbernya diterbitkan atas nama media INN Indonesia.
 export const innOpinions: InnOpinion[] = rows.map(
-  ([title, slug, author, date, minutes]) => ({ title, slug, author, date, minutes }),
+  ([title, slug, author, date, minutes]) => ({ title, slug, author: author === 'Admin' ? 'INN Indonesia' : author, date, minutes }),
 );
 
 export const innOpinionSource = 'https://innindonesia.com/category/opini';

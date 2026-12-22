@@ -1968,5 +1968,20 @@
     "FORNAK article",
     "FORNAK 文稿",
     "FORNAK 文稿"
+  ],
+  "Naskah ini ditulis dalam bahasa Indonesia.": [
+    "This article was written in Indonesian.",
+    "本文原文为印尼语。",
+    "本文原文為印尼語。"
+  ],
+  "Terjemahan ini dibuat mesin dan bisa keliru. Rujuk naskah asli sebelum mengutip.": [
+    "This is a machine translation and may contain errors. Check the original before quoting it.",
+    "本译文由机器翻译，可能有误。引用前请核对原文。",
+    "本譯文由機器翻譯，可能有誤。引用前請核對原文。"
+  ],
+  "Baca terjemahan otomatis": [
+    "Read the machine translation",
+    "阅读机器翻译",
+    "閱讀機器翻譯"
   ]
 }

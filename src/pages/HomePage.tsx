@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, BookOpen, CalendarDays, GalleryHorizontalEnd, Newspaper } from 'lucide-react';
 import { tr } from '../features/language';
 import { sitePath } from '../content/sitePath';
 import { organization } from '../content/organization';
@@ -18,6 +18,13 @@ const stats = [
   { value: '50+', label: 'Gereja dan organisasi Kristen' },
   { value: '2.500+', label: 'Siswa SMP/SMA/SMK se-Jawa Tengah' },
   { value: '200+', label: 'Mahasiswa dari Semarang, Yogyakarta, dan Jawa Tengah' },
+];
+
+const shortcuts = [
+  { to: '/jurnal', icon: Newspaper, title: 'Jurnal FORNAK', text: 'Tulisan dan opini kebangsaan' },
+  { to: '/publikasi', icon: BookOpen, title: 'Publikasi', text: 'Buku dan laporan, bebas diunduh' },
+  { to: '/publikasi#seri', icon: GalleryHorizontalEnd, title: 'Seri slide', text: 'Kajian ringkas, geser dan baca' },
+  { to: '/kegiatan', icon: CalendarDays, title: 'Dokumentasi', text: 'Catatan kegiatan FORNAK' },
 ];
 
 /** Memecah kalimat menjadi kata-kata yang muncul bergantian dari bawah. */
@@ -65,7 +72,9 @@ export function HomePage({ navigate }: { navigate: Navigate }) {
             <h1 id="opening-title" aria-label={`${line1} ${line2} ${line3}`}>
               <span aria-hidden="true">
                 <Words text={line1} /><Words text={line2} offset={n1} />
-                <em><Words text={line3} offset={n2} /></em>
+                <em><Words text={line3} offset={n2} />
+                  <svg className="bd-coret" viewBox="0 0 300 16" preserveAspectRatio="none"><path d="M3 11C62 4 190 2 297 7M40 14c60-5 130-6 196-4" /></svg>
+                </em>
               </span>
             </h1>
             <p className="fn-hero__lead">
@@ -77,7 +86,22 @@ export function HomePage({ navigate }: { navigate: Navigate }) {
             </div>
           </div>
         </div>
+        <svg className="bd-ombak" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62C220 8 470 6 760 52s470 48 680-10v78H0Z" /></svg>
       </section>
+
+      <nav className="fn-wrap bd-pintas" aria-label={tr('Jalan pintas')}>
+        <ul>
+          {shortcuts.map(({ to, icon: Icon, title, text }) => (
+            <li key={to}>
+              <Link to={to} navigate={navigate}>
+                <span><Icon size={24} aria-hidden="true" /></span>
+                <strong>{tr(title)}</strong>
+                <small>{tr(text)}</small>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       <section className="fn-statement" data-reveal>
         <div className="fn-wrap fn-statement__grid">
@@ -95,29 +119,26 @@ export function HomePage({ navigate }: { navigate: Navigate }) {
         <ProgramExplorer title={tr("Program kerja FORNAK.")} titleId="program-title" />
       </section>
 
-      <section className="mp-event" aria-labelledby="impact-title">
-        <div className="fn-wrap mp-event__head">
+      <section className="bd-acara" aria-labelledby="impact-title">
+        <div className="fn-wrap">
           <header>
             <h2 id="impact-title">
               {tr("Silaturahmi Kebangsaan Umat Kristen se-Jawa Tengah").split(/(se-Jawa Tengah)/).map((part, i) => i === 1 ? <span className="mp-nowrap" key={i}>{part}</span> : part)}
             </h2>
-            <p>{tr("Digelar di Holy Stadium, Semarang, bersama Yayasan Terang Bangsa dan didukung Badan Pembinaan Ideologi Pancasila (BPIP).")}</p>
-            <Link to="/publikasi/silaturahmi-kebangsaan-jawa-tengah-2023" navigate={navigate} className="fn-btn fn-btn--light">
-              {tr("Baca laporan kegiatan 2023 →").replace(' →', '')} <ArrowRight size={18} aria-hidden="true" />
-            </Link>
+            <div>
+              <p>{tr("Digelar di Holy Stadium, Semarang, bersama Yayasan Terang Bangsa dan didukung Badan Pembinaan Ideologi Pancasila (BPIP).")}</p>
+              <Link to="/publikasi/silaturahmi-kebangsaan-jawa-tengah-2023" navigate={navigate} className="fn-btn fn-btn--light">
+                {tr("Baca laporan kegiatan 2023 →").replace(' →', '')} <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+            </div>
           </header>
-        </div>
-        <div className="mp-event__pan">
-        <img
-          className="mp-event__photo"
-          src={sitePath("/assets/images/peserta-2023-merah-1753.webp")}
-          srcSet={[720, 1100, 1753].map((w) => sitePath(`/assets/images/peserta-2023-merah-${w}.webp`) + ` ${w}w`).join(", ")}
-          sizes="(max-width: 760px) 260vw, 136vw" width="1753" height="680" loading="lazy"
-          alt={tr("Peserta Silaturahmi Kebangsaan di Jawa Tengah")}
-        />
-        </div>
-        <div className="fn-wrap">
-          <dl className="mp-event__stats">
+          <img
+            src={sitePath("/assets/images/peserta-2023-1753.webp")}
+            srcSet={[720, 1100, 1753].map((w) => sitePath(`/assets/images/peserta-2023-${w}.webp`) + ` ${w}w`).join(", ")}
+            sizes="(max-width: 760px) 150vw, 92vw" width="1753" height="680" loading="lazy"
+            alt={tr("Peserta Silaturahmi Kebangsaan di Jawa Tengah")}
+          />
+          <dl>
             {stats.map((s) => (
               <div key={s.value}>
                 <dt><ImpactNumber value={s.value} /></dt>
@@ -128,9 +149,9 @@ export function HomePage({ navigate }: { navigate: Navigate }) {
         </div>
       </section>
 
-      <section className="mp-chair" data-reveal>
-        <div className="mp-chair__grid">
-          <div className="mp-chair__photo">
+      <section className="bd-ketua">
+        <div className="fn-wrap">
+          <div className="bd-ketua__foto">
             <img src={sitePath('/assets/images/ketua-umum-728.webp')} width="716" height="1312" loading="lazy" alt={tr("Foto dari halaman sambutan Ketua Umum, laporan kegiatan 2023")} />
           </div>
           <blockquote>

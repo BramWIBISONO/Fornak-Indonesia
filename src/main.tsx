@@ -12,7 +12,8 @@ import './features/experience/folio.css';
 import './features/experience/reading-room.css';
 import './features/experience/reader-controls.css';
 import './design.css'; // harus terakhir: sistem desain v5 (menimpa token & gaya lama)
-import './merah-putih.css'; // arah visual terbaru, dimuat paling akhir
+import './merah-putih.css'; // arah visual
+import './beranda.css'; // skala layar lebar dan susunan beranda, dimuat paling akhir
 
 void restoreLocale().then(() => createRoot(document.getElementById('root')!).render(
   <StrictMode>

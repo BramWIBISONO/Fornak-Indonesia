@@ -1,31 +1,29 @@
-import { tr } from '../language';
 import { useId, type CSSProperties } from 'react';
 import { organization } from '../../content/organization';
 import { sitePath } from '../../content/sitePath';
+import { tr } from '../language';
 
+/** Visi, lalu tiga kartu misi yang saling menumpuk saat halaman digulir. */
 export function MissionExplorer() {
   const id = useId();
   return (
-    <section className="fn-vision" aria-labelledby={id + '-title'} data-reveal>
+    <section className="bd-misi" aria-labelledby={id + '-title'}>
       <div className="fn-wrap">
-        <header className="fn-vision__head">
-          <h2 id={id + '-title'}>{tr("Visi & misi")}</h2>
-        </header>
-        <blockquote className="fn-vision__quote">
+        <header className="bd-misi__head">
+          <h2 id={id + '-title'}>{tr('Visi & misi')}</h2>
           <p>{tr(organization.vision + '.')}</p>
-          <footer>{tr("Visi FORNAK")}</footer>
-        </blockquote>
-      </div>
-      <div className="mp-misi">
-        <ol className="fn-vision__missions">
-        {organization.missions.map((m, i) => (
-          <li key={m.number} style={{ '--n': i } as CSSProperties}>
-            <img src={sitePath(`/assets/images/misi-${m.title.toLowerCase()}-880.webp`)} width="880" height="727" loading="lazy" alt="" />
-            <h3>{tr(m.title)}</h3>
-            <p>{tr(m.title + ' ' + m.text + '.')}</p>
-          </li>
-        ))}
-      </ol>
+        </header>
+        <ol>
+          {organization.missions.map((m, i) => (
+            <li key={m.number} style={{ '--n': i } as CSSProperties}>
+              <div>
+                <h3>{tr(m.title)}</h3>
+                <p>{tr(m.title + ' ' + m.text + '.')}</p>
+              </div>
+              <img src={sitePath(`/assets/images/kartu-${m.title.toLowerCase()}.webp`)} loading="lazy" alt="" />
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

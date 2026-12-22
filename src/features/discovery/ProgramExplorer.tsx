@@ -1,4 +1,4 @@
-import { useId, useState, type KeyboardEvent } from 'react';
+import { useId, useState } from 'react';
 import { organization } from '../../content/organization';
 import { getPublication } from '../../content/publications';
 import { sitePath } from '../../content/sitePath';
@@ -15,47 +15,28 @@ const programs: { name: string; photo?: Photo }[] = [
   { name: 'Pancasila', photo: { name: 'merah-putih-sungai', widths: [600, 900], width: 900, height: 1347 } },
 ];
 
+/** Enam kartu berjajar; kartu yang disentuh kursor atau ditekan melebar dan menampilkan penjelasannya. */
 export function ProgramExplorer({ title, titleId }: { title: string; titleId?: string }) {
-  const [[active, before], setShown] = useState([0, 0]);
-  const setActive = (next: number) => setShown((now) => (now[0] === next ? now : [next, now[0]]));
+  const [active, setActive] = useState(0);
   const id = useId();
-  const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
-    const last = programs.length - 1;
-    const keys: Record<string, number> = {
-      ArrowRight: index + 1, ArrowDown: index + 1, ArrowLeft: index - 1, ArrowUp: index - 1, Home: 0, End: last,
-    };
-    if (!(event.key in keys)) return;
-    event.preventDefault();
-    const next = (keys[event.key] + programs.length) % programs.length;
-    setActive(next);
-    document.getElementById(id + '-tab-' + next)?.focus();
-  };
-
   return (
-    <div className="mp-prog">
-      <div className="mp-prog__side">
+    <div className="fn-wrap bd-prog">
       <h2 id={titleId}>{title}</h2>
-      <div className="mp-prog__tabs" role="tablist" aria-orientation="vertical" aria-label={tr('Pilih program')}>
-        {programs.map(({ name }, i) => (
-          <button
-            type="button" role="tab" key={name} id={id + '-tab-' + i}
-            aria-selected={active === i} aria-controls={id + '-panel'} tabIndex={active === i ? 0 : -1}
-            onKeyDown={(e) => onKeyDown(e, i)} onClick={() => setActive(i)}
-            onPointerEnter={(e) => { if (e.pointerType === 'mouse') setActive(i); }}
-          >{tr(name)}</button>
-        ))}
-      </div>
-      </div>
-      <div className="mp-prog__panel" id={id + '-panel'} role="tabpanel" tabIndex={0} aria-labelledby={id + '-tab-' + active}>
+      <ul>
         {programs.map(({ name, photo }, i) => (
-          <div key={name} className={'mp-prog__art' + (i === active ? ' is-on' : i === before ? ' was-on' : '')} aria-hidden="true">
-            {photo
-              ? <img className={'is-' + photo.name} src={sitePath(`/assets/images/${photo.name}-${photo.widths.at(-1)}.webp`)} srcSet={photo.widths.map((w) => sitePath(`/assets/images/${photo.name}-${w}.webp`) + ` ${w}w`).join(', ')} sizes="(max-width: 960px) 160vw, 900px" width={photo.width} height={photo.height} loading="lazy" alt="" />
-              : [getPublication('gereja-di-persimpangan-kekuasaan')!, getPublication('posisi-teologis-habakuk')!].map((p) => <img className="is-book" key={p.slug} src={p.cover} width="480" height={p.coverHeightAt480} loading="lazy" alt="" />)}
-          </div>
+          <li key={name} className={i === active ? 'is-on' : ''} onPointerEnter={(e) => { if (e.pointerType === 'mouse') setActive(i); }}>
+            <div className="bd-prog__art" aria-hidden="true">
+              {photo
+                ? <img className={'is-' + photo.name} src={sitePath(`/assets/images/${photo.name}-${photo.widths.at(-1)}.webp`)} srcSet={photo.widths.map((w) => sitePath(`/assets/images/${photo.name}-${w}.webp`) + ` ${w}w`).join(', ')} sizes="(max-width: 960px) 160vw, 1100px" width={photo.width} height={photo.height} loading="lazy" alt="" />
+                : [getPublication('gereja-di-persimpangan-kekuasaan')!, getPublication('posisi-teologis-habakuk')!].map((p) => <img className="is-book" key={p.slug} src={p.cover} width="480" height={p.coverHeightAt480} loading="lazy" alt="" />)}
+            </div>
+            <div className="bd-prog__copy">
+              <h3><button type="button" aria-expanded={i === active} aria-controls={id + '-' + i} onClick={() => setActive(i)}>{tr(name)}</button></h3>
+              <p id={id + '-' + i} hidden={i !== active}>{tr(organization.programs[i])}</p>
+            </div>
+          </li>
         ))}
-        <p key={active} aria-live="polite">{tr(organization.programs[active])}</p>
-      </div>
+      </ul>
     </div>
   );
 }
